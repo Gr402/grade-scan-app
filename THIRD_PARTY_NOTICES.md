@@ -36,7 +36,7 @@ JXL 是独立的 Java 库，本项目未修改它，只通过 Gradle 依赖读�
 ## Synthetic assets
 
 - 红笔数字模型权重（`app/src/main/assets/grade_digits_v1.bin`）与测试夹具由本项目的 `tools/` 脚本从本地安装字体渲染的合成数据生成；仓库不分发字体文件，也不包含真实教师笔迹或学生数据。
-- App 图标、UI 装饰与文档文字由项目提供。发布者在公开分发前应确认这些资产的作者/授权信息。
+- App 图标、UI 装饰与文档文字为本项目自有或已确认授权的资产，随项目按 Apache License 2.0 发布（另有说明的除外）。
 
 ## Contact
 

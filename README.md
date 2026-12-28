@@ -20,6 +20,12 @@ GradeScan Local 是一个 Android 本地应用：导入 Excel 名单，用摄像
 - **微信/文件管理器打开方式**：支持从微信“用其他应用打开 / 更多打开方式”等入口接收 xls/xlsx 名单（需系统解析到本 App）。
 - **Material Design 3 界面**：自定义数字键盘、左右抽屉、首次启动相机授权说明页；左下搜索/历史键为 24dp 放大镜图标按钮。
 
+## 界面预览
+
+![空名单状态（无数据）](docs/screenshots/empty-state.png)
+
+*空名单状态：Android 模拟器上的 debug 测试构建，画面不含任何学生数据；截图时未启用相机帧。*
+
 ## 重要限制与免责声明
 
 - 真实教师红笔笔迹的准确率/误建议率尚未经过受控验证；当前数字模型主要由合成字体渲染数据训练，**不能把红笔建议当作正式成绩**。
@@ -115,7 +121,7 @@ app/                     Android 应用（Kotlin、Views、Room、CameraX、ML K
   src/test/resources/    合成测试夹具（无真实数据）
   src/androidTest/       仪器测试
   schemas/               Room 数据库 schema
-docs/                    公开使用/协议文档（内部开发日志不在本仓库）
+docs/                    公开使用/协议文档与界面截图（内部开发日志不在本仓库）
 gradle/                  Gradle Wrapper
 tools/                   离线合成数据/模型训练脚本
 ```

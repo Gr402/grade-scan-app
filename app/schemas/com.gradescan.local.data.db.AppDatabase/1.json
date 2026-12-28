@@ -1,0 +1,1836 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "c02a3d4fdad01499e2a4f8eb8c34bd78",
+    "entities": [
+      {
+        "tableName": "workbook",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`workbook_id` TEXT NOT NULL, `original_filename` TEXT, `original_sha256` TEXT NOT NULL, `format` TEXT NOT NULL, `metadata_json` TEXT, `created_at` INTEGER NOT NULL, PRIMARY KEY(`workbook_id`))",
+        "fields": [
+          {
+            "fieldPath": "workbookId",
+            "columnName": "workbook_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "originalFilename",
+            "columnName": "original_filename",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "originalSha256",
+            "columnName": "original_sha256",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "format",
+            "columnName": "format",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "metadataJson",
+            "columnName": "metadata_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "workbook_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_workbook_original_sha256",
+            "unique": false,
+            "columnNames": [
+              "original_sha256"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_workbook_original_sha256` ON `${TABLE_NAME}` (`original_sha256`)"
+          }
+        ]
+      },
+      {
+        "tableName": "roster_import",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`roster_import_id` TEXT NOT NULL, `workbook_id` TEXT NOT NULL, `protocol_version` INTEGER NOT NULL, `source_sha256` TEXT NOT NULL, `imported_at` INTEGER NOT NULL, `stats_json` TEXT, `status` TEXT NOT NULL, PRIMARY KEY(`roster_import_id`))",
+        "fields": [
+          {
+            "fieldPath": "rosterImportId",
+            "columnName": "roster_import_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "workbookId",
+            "columnName": "workbook_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "protocolVersion",
+            "columnName": "protocol_version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceSha256",
+            "columnName": "source_sha256",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "importedAt",
+            "columnName": "imported_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "statsJson",
+            "columnName": "stats_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "roster_import_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_roster_import_workbook_id",
+            "unique": false,
+            "columnNames": [
+              "workbook_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_roster_import_workbook_id` ON `${TABLE_NAME}` (`workbook_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "school_class",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`class_id` TEXT NOT NULL, `roster_import_id` TEXT NOT NULL, `name_raw` TEXT NOT NULL, `name_norm` TEXT NOT NULL, `display_order` INTEGER NOT NULL, PRIMARY KEY(`class_id`))",
+        "fields": [
+          {
+            "fieldPath": "classId",
+            "columnName": "class_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rosterImportId",
+            "columnName": "roster_import_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nameRaw",
+            "columnName": "name_raw",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nameNorm",
+            "columnName": "name_norm",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "displayOrder",
+            "columnName": "display_order",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "class_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_school_class_roster_import_id_name_norm",
+            "unique": true,
+            "columnNames": [
+              "roster_import_id",
+              "name_norm"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_school_class_roster_import_id_name_norm` ON `${TABLE_NAME}` (`roster_import_id`, `name_norm`)"
+          }
+        ]
+      },
+      {
+        "tableName": "student",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`student_id` TEXT NOT NULL, `display_name` TEXT NOT NULL, `normalized_name` TEXT NOT NULL, `student_number_raw` TEXT, `student_number_norm` TEXT, `created_at` INTEGER NOT NULL, PRIMARY KEY(`student_id`))",
+        "fields": [
+          {
+            "fieldPath": "studentId",
+            "columnName": "student_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "displayName",
+            "columnName": "display_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "normalizedName",
+            "columnName": "normalized_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "studentNumberRaw",
+            "columnName": "student_number_raw",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "studentNumberNorm",
+            "columnName": "student_number_norm",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "student_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_student_normalized_name",
+            "unique": false,
+            "columnNames": [
+              "normalized_name"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_student_normalized_name` ON `${TABLE_NAME}` (`normalized_name`)"
+          },
+          {
+            "name": "index_student_student_number_norm",
+            "unique": false,
+            "columnNames": [
+              "student_number_norm"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_student_student_number_norm` ON `${TABLE_NAME}` (`student_number_norm`)"
+          }
+        ]
+      },
+      {
+        "tableName": "roster_entry",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`roster_entry_id` TEXT NOT NULL, `roster_import_id` TEXT NOT NULL, `student_id` TEXT NOT NULL, `class_id` TEXT NOT NULL, `source_row` INTEGER NOT NULL, `source_cells_json` TEXT, `name_at_import_raw` TEXT NOT NULL, `student_number_at_import_raw` TEXT, PRIMARY KEY(`roster_entry_id`))",
+        "fields": [
+          {
+            "fieldPath": "rosterEntryId",
+            "columnName": "roster_entry_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rosterImportId",
+            "columnName": "roster_import_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "studentId",
+            "columnName": "student_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "classId",
+            "columnName": "class_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceRow",
+            "columnName": "source_row",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceCellsJson",
+            "columnName": "source_cells_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "nameAtImportRaw",
+            "columnName": "name_at_import_raw",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "studentNumberAtImportRaw",
+            "columnName": "student_number_at_import_raw",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "roster_entry_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_roster_entry_roster_import_id_student_id",
+            "unique": true,
+            "columnNames": [
+              "roster_import_id",
+              "student_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_roster_entry_roster_import_id_student_id` ON `${TABLE_NAME}` (`roster_import_id`, `student_id`)"
+          },
+          {
+            "name": "index_roster_entry_roster_import_id_source_row",
+            "unique": true,
+            "columnNames": [
+              "roster_import_id",
+              "source_row"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_roster_entry_roster_import_id_source_row` ON `${TABLE_NAME}` (`roster_import_id`, `source_row`)"
+          },
+          {
+            "name": "index_roster_entry_class_id",
+            "unique": false,
+            "columnNames": [
+              "class_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_roster_entry_class_id` ON `${TABLE_NAME}` (`class_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "collection_task",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`task_id` TEXT NOT NULL, `workbook_id` TEXT NOT NULL, `roster_import_id` TEXT NOT NULL, `title` TEXT NOT NULL, `sheet_name` TEXT NOT NULL, `header_row` INTEGER NOT NULL, `column_mapping_json` TEXT NOT NULL, `grade_min` INTEGER NOT NULL, `grade_max` INTEGER NOT NULL, `grade_type` TEXT NOT NULL, `protocol_version` INTEGER NOT NULL, `status` TEXT NOT NULL, `created_at` INTEGER NOT NULL, `closed_at` INTEGER, PRIMARY KEY(`task_id`))",
+        "fields": [
+          {
+            "fieldPath": "taskId",
+            "columnName": "task_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "workbookId",
+            "columnName": "workbook_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rosterImportId",
+            "columnName": "roster_import_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sheetName",
+            "columnName": "sheet_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "headerRow",
+            "columnName": "header_row",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "columnMappingJson",
+            "columnName": "column_mapping_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gradeMin",
+            "columnName": "grade_min",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gradeMax",
+            "columnName": "grade_max",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gradeType",
+            "columnName": "grade_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "protocolVersion",
+            "columnName": "protocol_version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "closedAt",
+            "columnName": "closed_at",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "task_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_collection_task_roster_import_id",
+            "unique": false,
+            "columnNames": [
+              "roster_import_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_collection_task_roster_import_id` ON `${TABLE_NAME}` (`roster_import_id`)"
+          },
+          {
+            "name": "index_collection_task_workbook_id",
+            "unique": false,
+            "columnNames": [
+              "workbook_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_collection_task_workbook_id` ON `${TABLE_NAME}` (`workbook_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "batch",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`batch_id` TEXT NOT NULL, `task_id` TEXT NOT NULL, `class_id` TEXT NOT NULL, `status` TEXT NOT NULL, `created_at` INTEGER NOT NULL, `closed_at` INTEGER, PRIMARY KEY(`batch_id`))",
+        "fields": [
+          {
+            "fieldPath": "batchId",
+            "columnName": "batch_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "taskId",
+            "columnName": "task_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "classId",
+            "columnName": "class_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "closedAt",
+            "columnName": "closed_at",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "batch_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_batch_task_id_class_id",
+            "unique": true,
+            "columnNames": [
+              "task_id",
+              "class_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_batch_task_id_class_id` ON `${TABLE_NAME}` (`task_id`, `class_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "work_item",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`work_item_id` TEXT NOT NULL, `batch_id` TEXT NOT NULL, `student_id` TEXT NOT NULL, `ordinal` INTEGER NOT NULL, `kind` TEXT NOT NULL, `roster_entry_id` TEXT, `created_reason` TEXT NOT NULL, `created_audit_id` TEXT, `created_at` INTEGER NOT NULL, PRIMARY KEY(`work_item_id`))",
+        "fields": [
+          {
+            "fieldPath": "workItemId",
+            "columnName": "work_item_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "batchId",
+            "columnName": "batch_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "studentId",
+            "columnName": "student_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ordinal",
+            "columnName": "ordinal",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rosterEntryId",
+            "columnName": "roster_entry_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdReason",
+            "columnName": "created_reason",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAuditId",
+            "columnName": "created_audit_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "work_item_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_work_item_batch_id_student_id_ordinal",
+            "unique": true,
+            "columnNames": [
+              "batch_id",
+              "student_id",
+              "ordinal"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_work_item_batch_id_student_id_ordinal` ON `${TABLE_NAME}` (`batch_id`, `student_id`, `ordinal`)"
+          },
+          {
+            "name": "index_work_item_batch_id",
+            "unique": false,
+            "columnNames": [
+              "batch_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_work_item_batch_id` ON `${TABLE_NAME}` (`batch_id`)"
+          },
+          {
+            "name": "index_work_item_student_id",
+            "unique": false,
+            "columnNames": [
+              "student_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_work_item_student_id` ON `${TABLE_NAME}` (`student_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "student_workspace",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`workspace_id` TEXT NOT NULL, `work_item_id` TEXT NOT NULL, `batch_id` TEXT NOT NULL, `student_id` TEXT NOT NULL, `activation_count` INTEGER NOT NULL, `first_activated_at` INTEGER, `last_activated_at` INTEGER, `last_session_id` TEXT, `last_episode_id` TEXT, `created_at` INTEGER NOT NULL, PRIMARY KEY(`workspace_id`))",
+        "fields": [
+          {
+            "fieldPath": "workspaceId",
+            "columnName": "workspace_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "workItemId",
+            "columnName": "work_item_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "batchId",
+            "columnName": "batch_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "studentId",
+            "columnName": "student_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activationCount",
+            "columnName": "activation_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firstActivatedAt",
+            "columnName": "first_activated_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastActivatedAt",
+            "columnName": "last_activated_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastSessionId",
+            "columnName": "last_session_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "lastEpisodeId",
+            "columnName": "last_episode_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "workspace_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_student_workspace_work_item_id",
+            "unique": true,
+            "columnNames": [
+              "work_item_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_student_workspace_work_item_id` ON `${TABLE_NAME}` (`work_item_id`)"
+          },
+          {
+            "name": "index_student_workspace_batch_id",
+            "unique": false,
+            "columnNames": [
+              "batch_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_student_workspace_batch_id` ON `${TABLE_NAME}` (`batch_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "grade_current",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`workspace_id` TEXT NOT NULL, `value` INTEGER, `revision` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, `last_audit_id` TEXT, PRIMARY KEY(`workspace_id`))",
+        "fields": [
+          {
+            "fieldPath": "workspaceId",
+            "columnName": "workspace_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value",
+            "columnName": "value",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "revision",
+            "columnName": "revision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastAuditId",
+            "columnName": "last_audit_id",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "workspace_id"
+          ]
+        }
+      },
+      {
+        "tableName": "grade_edit_draft",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`workspace_id` TEXT NOT NULL, `text` TEXT NOT NULL, `edit_seq` INTEGER NOT NULL, `base_revision` INTEGER NOT NULL, `op_id` TEXT, `updated_at` INTEGER NOT NULL, `updated_session_id` TEXT, PRIMARY KEY(`workspace_id`))",
+        "fields": [
+          {
+            "fieldPath": "workspaceId",
+            "columnName": "workspace_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "text",
+            "columnName": "text",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "editSeq",
+            "columnName": "edit_seq",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "baseRevision",
+            "columnName": "base_revision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "opId",
+            "columnName": "op_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedSessionId",
+            "columnName": "updated_session_id",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "workspace_id"
+          ]
+        }
+      },
+      {
+        "tableName": "audit_event",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`audit_id` TEXT NOT NULL, `batch_id` TEXT NOT NULL, `batch_seq` INTEGER NOT NULL, `workspace_id` TEXT, `student_id` TEXT, `event_type` TEXT NOT NULL, `actor` TEXT NOT NULL, `source` TEXT NOT NULL, `before_json` TEXT, `after_json` TEXT, `revision` INTEGER, `related_audit_id` TEXT, `op_id` TEXT NOT NULL, `session_id` TEXT, `episode_id` TEXT, `occurred_at` INTEGER NOT NULL, `recorded_at` INTEGER NOT NULL, `prev_hash` TEXT, `event_hash` TEXT, PRIMARY KEY(`audit_id`))",
+        "fields": [
+          {
+            "fieldPath": "auditId",
+            "columnName": "audit_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "batchId",
+            "columnName": "batch_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "batchSeq",
+            "columnName": "batch_seq",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "workspaceId",
+            "columnName": "workspace_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "studentId",
+            "columnName": "student_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "eventType",
+            "columnName": "event_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actor",
+            "columnName": "actor",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "source",
+            "columnName": "source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "beforeJson",
+            "columnName": "before_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "afterJson",
+            "columnName": "after_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "revision",
+            "columnName": "revision",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "relatedAuditId",
+            "columnName": "related_audit_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "opId",
+            "columnName": "op_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sessionId",
+            "columnName": "session_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "episodeId",
+            "columnName": "episode_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "occurredAt",
+            "columnName": "occurred_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "recordedAt",
+            "columnName": "recorded_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "prevHash",
+            "columnName": "prev_hash",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "eventHash",
+            "columnName": "event_hash",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "audit_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_audit_event_batch_id_batch_seq",
+            "unique": true,
+            "columnNames": [
+              "batch_id",
+              "batch_seq"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_audit_event_batch_id_batch_seq` ON `${TABLE_NAME}` (`batch_id`, `batch_seq`)"
+          },
+          {
+            "name": "index_audit_event_workspace_id_revision",
+            "unique": false,
+            "columnNames": [
+              "workspace_id",
+              "revision"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_audit_event_workspace_id_revision` ON `${TABLE_NAME}` (`workspace_id`, `revision`)"
+          },
+          {
+            "name": "index_audit_event_op_id",
+            "unique": true,
+            "columnNames": [
+              "op_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_audit_event_op_id` ON `${TABLE_NAME}` (`op_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "scan_session",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`session_id` TEXT NOT NULL, `task_id` TEXT NOT NULL, `started_at` INTEGER NOT NULL, `ended_at` INTEGER, `stop_reason` TEXT, `app_version` TEXT NOT NULL, `device_model` TEXT, `active_workspace_id` TEXT, `active_episode_id` TEXT, `generation` INTEGER NOT NULL, `resumed_from_session_id` TEXT, PRIMARY KEY(`session_id`))",
+        "fields": [
+          {
+            "fieldPath": "sessionId",
+            "columnName": "session_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "taskId",
+            "columnName": "task_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startedAt",
+            "columnName": "started_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endedAt",
+            "columnName": "ended_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "stopReason",
+            "columnName": "stop_reason",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "appVersion",
+            "columnName": "app_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceModel",
+            "columnName": "device_model",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "activeWorkspaceId",
+            "columnName": "active_workspace_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "activeEpisodeId",
+            "columnName": "active_episode_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "generation",
+            "columnName": "generation",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "resumedFromSessionId",
+            "columnName": "resumed_from_session_id",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "session_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_scan_session_task_id",
+            "unique": false,
+            "columnNames": [
+              "task_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_scan_session_task_id` ON `${TABLE_NAME}` (`task_id`)"
+          },
+          {
+            "name": "index_scan_session_started_at",
+            "unique": false,
+            "columnNames": [
+              "started_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_scan_session_started_at` ON `${TABLE_NAME}` (`started_at`)"
+          }
+        ]
+      },
+      {
+        "tableName": "identity_episode",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`episode_id` TEXT NOT NULL, `session_id` TEXT NOT NULL, `started_at` INTEGER NOT NULL, `last_observed_at` INTEGER NOT NULL, `ended_at` INTEGER, `end_reason` TEXT, `state` TEXT NOT NULL, `decision_source` TEXT, `resolved_student_id` TEXT, `resolved_workspace_id` TEXT, `evidence_summary_json` TEXT, `representative_observation_id` TEXT, `activated_at` INTEGER, `manual_audit_id` TEXT, PRIMARY KEY(`episode_id`))",
+        "fields": [
+          {
+            "fieldPath": "episodeId",
+            "columnName": "episode_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sessionId",
+            "columnName": "session_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startedAt",
+            "columnName": "started_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastObservedAt",
+            "columnName": "last_observed_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endedAt",
+            "columnName": "ended_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "endReason",
+            "columnName": "end_reason",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "decisionSource",
+            "columnName": "decision_source",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "resolvedStudentId",
+            "columnName": "resolved_student_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "resolvedWorkspaceId",
+            "columnName": "resolved_workspace_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "evidenceSummaryJson",
+            "columnName": "evidence_summary_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "representativeObservationId",
+            "columnName": "representative_observation_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "activatedAt",
+            "columnName": "activated_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "manualAuditId",
+            "columnName": "manual_audit_id",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "episode_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_identity_episode_session_id_started_at",
+            "unique": false,
+            "columnNames": [
+              "session_id",
+              "started_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_identity_episode_session_id_started_at` ON `${TABLE_NAME}` (`session_id`, `started_at`)"
+          }
+        ]
+      },
+      {
+        "tableName": "ocr_observation",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`observation_id` TEXT NOT NULL, `session_id` TEXT NOT NULL, `episode_id` TEXT, `captured_at_mono` INTEGER NOT NULL, `captured_at_utc` INTEGER NOT NULL, `frame_seq` INTEGER NOT NULL, `roi_norm_json` TEXT, `raw_text` TEXT NOT NULL, `parsed_fields_json` TEXT NOT NULL, `engine_name` TEXT NOT NULL, `engine_version` TEXT NOT NULL, `latency_ms` INTEGER, `image_ref` TEXT, PRIMARY KEY(`observation_id`))",
+        "fields": [
+          {
+            "fieldPath": "observationId",
+            "columnName": "observation_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sessionId",
+            "columnName": "session_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "episodeId",
+            "columnName": "episode_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "capturedAtMono",
+            "columnName": "captured_at_mono",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "capturedAtUtc",
+            "columnName": "captured_at_utc",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "frameSeq",
+            "columnName": "frame_seq",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "roiNormJson",
+            "columnName": "roi_norm_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "rawText",
+            "columnName": "raw_text",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "parsedFieldsJson",
+            "columnName": "parsed_fields_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "engineName",
+            "columnName": "engine_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "engineVersion",
+            "columnName": "engine_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "latencyMs",
+            "columnName": "latency_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "imageRef",
+            "columnName": "image_ref",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "observation_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_ocr_observation_episode_id_captured_at_utc",
+            "unique": false,
+            "columnNames": [
+              "episode_id",
+              "captured_at_utc"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_ocr_observation_episode_id_captured_at_utc` ON `${TABLE_NAME}` (`episode_id`, `captured_at_utc`)"
+          },
+          {
+            "name": "index_ocr_observation_session_id",
+            "unique": false,
+            "columnNames": [
+              "session_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_ocr_observation_session_id` ON `${TABLE_NAME}` (`session_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "scan_event",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`scan_event_id` TEXT NOT NULL, `session_id` TEXT NOT NULL, `episode_id` TEXT, `batch_id` TEXT, `workspace_id` TEXT, `student_id` TEXT, `kind` TEXT NOT NULL, `occurred_at` INTEGER NOT NULL, `payload_json` TEXT, `correlation_id` TEXT, PRIMARY KEY(`scan_event_id`))",
+        "fields": [
+          {
+            "fieldPath": "scanEventId",
+            "columnName": "scan_event_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sessionId",
+            "columnName": "session_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "episodeId",
+            "columnName": "episode_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "batchId",
+            "columnName": "batch_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "workspaceId",
+            "columnName": "workspace_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "studentId",
+            "columnName": "student_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "occurredAt",
+            "columnName": "occurred_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payloadJson",
+            "columnName": "payload_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "correlationId",
+            "columnName": "correlation_id",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "scan_event_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_scan_event_session_id_occurred_at",
+            "unique": false,
+            "columnNames": [
+              "session_id",
+              "occurred_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_scan_event_session_id_occurred_at` ON `${TABLE_NAME}` (`session_id`, `occurred_at`)"
+          },
+          {
+            "name": "index_scan_event_workspace_id",
+            "unique": false,
+            "columnNames": [
+              "workspace_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_scan_event_workspace_id` ON `${TABLE_NAME}` (`workspace_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "ocr_candidate",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`candidate_id` TEXT NOT NULL, `session_id` TEXT NOT NULL, `episode_id` TEXT, `workspace_id` TEXT, `captured_at` INTEGER NOT NULL, `created_at` INTEGER NOT NULL, `value` INTEGER NOT NULL, `confidence` REAL, `rank` INTEGER NOT NULL, `stable_frames` INTEGER, `bbox_json` TEXT, `model_version_id` TEXT, `status` TEXT NOT NULL, `accepted_audit_id` TEXT, PRIMARY KEY(`candidate_id`))",
+        "fields": [
+          {
+            "fieldPath": "candidateId",
+            "columnName": "candidate_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sessionId",
+            "columnName": "session_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "episodeId",
+            "columnName": "episode_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "workspaceId",
+            "columnName": "workspace_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "capturedAt",
+            "columnName": "captured_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value",
+            "columnName": "value",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "confidence",
+            "columnName": "confidence",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "rank",
+            "columnName": "rank",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stableFrames",
+            "columnName": "stable_frames",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "bboxJson",
+            "columnName": "bbox_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "modelVersionId",
+            "columnName": "model_version_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "acceptedAuditId",
+            "columnName": "accepted_audit_id",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "candidate_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_ocr_candidate_workspace_id_status_created_at",
+            "unique": false,
+            "columnNames": [
+              "workspace_id",
+              "status",
+              "created_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_ocr_candidate_workspace_id_status_created_at` ON `${TABLE_NAME}` (`workspace_id`, `status`, `created_at`)"
+          },
+          {
+            "name": "index_ocr_candidate_session_id",
+            "unique": false,
+            "columnNames": [
+              "session_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_ocr_candidate_session_id` ON `${TABLE_NAME}` (`session_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "ocr_sample",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`sample_id` TEXT NOT NULL, `crop_ref` TEXT NOT NULL, `crop_sha256` TEXT NOT NULL, `prediction_json` TEXT NOT NULL, `final_human_value` INTEGER, `is_corrected` INTEGER, `suspect_alteration` INTEGER, `model_version_id` TEXT, `confirmed_for_training` INTEGER NOT NULL, `source_candidate_id` TEXT, `batch_id` TEXT, `created_at` INTEGER NOT NULL, `confirmed_at` INTEGER, PRIMARY KEY(`sample_id`))",
+        "fields": [
+          {
+            "fieldPath": "sampleId",
+            "columnName": "sample_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cropRef",
+            "columnName": "crop_ref",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cropSha256",
+            "columnName": "crop_sha256",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "predictionJson",
+            "columnName": "prediction_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "finalHumanValue",
+            "columnName": "final_human_value",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "isCorrected",
+            "columnName": "is_corrected",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "suspectAlteration",
+            "columnName": "suspect_alteration",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "modelVersionId",
+            "columnName": "model_version_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "confirmedForTraining",
+            "columnName": "confirmed_for_training",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceCandidateId",
+            "columnName": "source_candidate_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "batchId",
+            "columnName": "batch_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "confirmedAt",
+            "columnName": "confirmed_at",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "sample_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_ocr_sample_batch_id",
+            "unique": false,
+            "columnNames": [
+              "batch_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_ocr_sample_batch_id` ON `${TABLE_NAME}` (`batch_id`)"
+          },
+          {
+            "name": "index_ocr_sample_confirmed_for_training",
+            "unique": false,
+            "columnNames": [
+              "confirmed_for_training"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_ocr_sample_confirmed_for_training` ON `${TABLE_NAME}` (`confirmed_for_training`)"
+          }
+        ]
+      },
+      {
+        "tableName": "model_version",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`model_version_id` TEXT NOT NULL, `kind` TEXT NOT NULL, `name` TEXT NOT NULL, `version` TEXT NOT NULL, `scope` TEXT NOT NULL, `artifact_ref` TEXT, `artifact_sha256` TEXT, `parent_model_id` TEXT, `status` TEXT NOT NULL, `metrics_json` TEXT, `created_at` INTEGER NOT NULL, `activated_at` INTEGER, `retired_at` INTEGER, PRIMARY KEY(`model_version_id`))",
+        "fields": [
+          {
+            "fieldPath": "modelVersionId",
+            "columnName": "model_version_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "version",
+            "columnName": "version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "scope",
+            "columnName": "scope",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "artifactRef",
+            "columnName": "artifact_ref",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "artifactSha256",
+            "columnName": "artifact_sha256",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "parentModelId",
+            "columnName": "parent_model_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "metricsJson",
+            "columnName": "metrics_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activatedAt",
+            "columnName": "activated_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "retiredAt",
+            "columnName": "retired_at",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "model_version_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_model_version_kind_status",
+            "unique": false,
+            "columnNames": [
+              "kind",
+              "status"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_model_version_kind_status` ON `${TABLE_NAME}` (`kind`, `status`)"
+          }
+        ]
+      },
+      {
+        "tableName": "exception_case",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`exception_id` TEXT NOT NULL, `task_id` TEXT NOT NULL, `batch_id` TEXT, `workspace_id` TEXT, `student_id` TEXT, `type` TEXT NOT NULL, `severity` TEXT NOT NULL, `status` TEXT NOT NULL, `dedupe_key` TEXT NOT NULL, `detail_json` TEXT, `created_at` INTEGER NOT NULL, `updated_at` INTEGER, `resolved_at` INTEGER, `resolved_by_audit_id` TEXT, `resolution_note` TEXT, PRIMARY KEY(`exception_id`))",
+        "fields": [
+          {
+            "fieldPath": "exceptionId",
+            "columnName": "exception_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "taskId",
+            "columnName": "task_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "batchId",
+            "columnName": "batch_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "workspaceId",
+            "columnName": "workspace_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "studentId",
+            "columnName": "student_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "severity",
+            "columnName": "severity",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dedupeKey",
+            "columnName": "dedupe_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "detailJson",
+            "columnName": "detail_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "resolvedAt",
+            "columnName": "resolved_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "resolvedByAuditId",
+            "columnName": "resolved_by_audit_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "resolutionNote",
+            "columnName": "resolution_note",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "exception_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_exception_case_batch_id_status_type",
+            "unique": false,
+            "columnNames": [
+              "batch_id",
+              "status",
+              "type"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_exception_case_batch_id_status_type` ON `${TABLE_NAME}` (`batch_id`, `status`, `type`)"
+          },
+          {
+            "name": "index_exception_case_task_id",
+            "unique": false,
+            "columnNames": [
+              "task_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_exception_case_task_id` ON `${TABLE_NAME}` (`task_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "settlement_report",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`export_id` TEXT NOT NULL, `batch_id` TEXT NOT NULL, `created_at` INTEGER NOT NULL, `status` TEXT NOT NULL, `rules_version` TEXT NOT NULL, `data_version` INTEGER NOT NULL, `counts_json` TEXT, `files_manifest_json` TEXT, `zip_sha256` TEXT, `local_zip_ref` TEXT, `app_version` TEXT NOT NULL, PRIMARY KEY(`export_id`))",
+        "fields": [
+          {
+            "fieldPath": "exportId",
+            "columnName": "export_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "batchId",
+            "columnName": "batch_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rulesVersion",
+            "columnName": "rules_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dataVersion",
+            "columnName": "data_version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "countsJson",
+            "columnName": "counts_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "filesManifestJson",
+            "columnName": "files_manifest_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "zipSha256",
+            "columnName": "zip_sha256",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "localZipRef",
+            "columnName": "local_zip_ref",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "appVersion",
+            "columnName": "app_version",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "export_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_settlement_report_batch_id_created_at",
+            "unique": false,
+            "columnNames": [
+              "batch_id",
+              "created_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_settlement_report_batch_id_created_at` ON `${TABLE_NAME}` (`batch_id`, `created_at`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'c02a3d4fdad01499e2a4f8eb8c34bd78')"
+    ]
+  }
+}

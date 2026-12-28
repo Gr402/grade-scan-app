@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First-launch camera-permission rationale page (M3 surface, filled primary CTA, text secondary). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/permissionRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/m3_surface"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="8dp"
+        android:paddingTop="28dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="28dp">
+
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:background="@drawable/bg_permission_icon"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:padding="24dp"
+            android:src="@drawable/ic_photo_camera"
+            android:tint="@color/m3_primary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="扫描前，请允许使用相机"
+            android:textAppearance="@style/TextAppearance.GradeScan.TitleLarge" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:lineSpacingMultiplier="1.25"
+            android:text="成绩扫码枪需要相机权限，用来拍摄学生的题头（姓名/班级/学号）和红笔成绩，并在本机离线识别。没有相机权限就无法扫描。"
+            android:textColor="@color/m3_on_surface_variant"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_privacy_note"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="为什么只申请相机权限"
+                android:textAppearance="@style/TextAppearance.GradeScan.LabelLarge"
+                android:textColor="@color/m3_on_surface" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingMultiplier="1.2"
+                android:text="· 识别与成绩只保存在这台手机\n· App 没有网络权限，不会上传照片或名单\n· 导入/导出 Excel 使用系统文件选择器，不需要存储或文件管理权限"
+                android:textColor="@color/m3_on_surface_variant"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/permissionPrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/bg_button_primary"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="56dp"
+            android:text="开启相机权限"
+            android:textColor="@color/m3_on_primary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/permissionSettingsButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:text="前往系统设置开启"
+            android:textColor="@color/m3_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/permissionHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.2"
+            android:text="点按上方按钮后，请在系统弹窗中选择“允许”；若未弹出，请进入应用设置，在「权限 → 相机」中打开开关，返回后会自动进入扫描页。"
+            android:textAppearance="@style/TextAppearance.GradeScan.LabelSmall" />
+    </LinearLayout>
+</ScrollView>

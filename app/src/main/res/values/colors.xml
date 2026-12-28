@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  GradeScan light color scheme. Material 3 semantic roles live in m3_* tokens; older layout/code
+  names below are aliases to those roles (not a second palette). The shared camera border and the
+  identity status text use the SAME identity_* accent tokens.
+-->
+<resources>
+    <!-- M3 primary / secondary / tertiary roles: restrained teal seed, no default purple. -->
+    <color name="m3_primary">#00796B</color>
+    <color name="m3_on_primary">#FFFFFF</color>
+    <color name="m3_primary_container">#A6F2E8</color>
+    <color name="m3_on_primary_container">#00201C</color>
+    <color name="m3_secondary">#4A635E</color>
+    <color name="m3_on_secondary">#FFFFFF</color>
+    <color name="m3_secondary_container">#CCE8E1</color>
+    <color name="m3_on_secondary_container">#06201C</color>
+    <color name="m3_tertiary">#0E7490</color>
+    <color name="m3_on_tertiary">#FFFFFF</color>
+    <color name="m3_tertiary_container">#D3EDF8</color>
+    <color name="m3_on_tertiary_container">#001F2A</color>
+
+    <!-- M3 surface family -->
+    <color name="m3_surface">#F4FBF8</color>
+    <color name="m3_on_surface">#171D1B</color>
+    <color name="m3_surface_variant">#DBE5E1</color>
+    <color name="m3_on_surface_variant">#3F4946</color>
+    <color name="m3_outline">#6F7975</color>
+    <color name="m3_outline_variant">#BFC9C4</color>
+    <color name="m3_surface_container_lowest">#FFFFFF</color>
+    <color name="m3_surface_container_low">#EEF5F2</color>
+    <color name="m3_surface_container">#E8EFEC</color>
+    <color name="m3_surface_container_high">#E2E9E6</color>
+    <color name="m3_surface_container_highest">#DCE3E0</color>
+    <color name="m3_inverse_surface">#2B3230</color>
+    <color name="m3_inverse_on_surface">#ECF2EF</color>
+
+    <!-- M3 error roles (also used for real save failures, not ordinary caution). -->
+    <color name="m3_error">#BA1A1A</color>
+    <color name="m3_on_error">#FFFFFF</color>
+    <color name="m3_error_container">#FFDAD6</color>
+    <color name="m3_on_error_container">#410002</color>
+    <color name="m3_success_container">#D7F5EE</color>
+    <color name="m3_warning_container">#FFE7CC</color>
+    <color name="m3_on_warning_container">#382000</color>
+    <color name="m3_camera_surface">#071412</color>
+
+    <!-- Launcher icon adaptive background (matches the provided cat/red-pen badge surround). -->
+    <color name="ic_launcher_background">#F9F9FB</color>
+
+    <!-- Identity confidence accents: single source for camera border, chip, status line, text. -->
+    <color name="identity_ready">#00796B</color>
+    <color name="identity_pending">#0E7490</color>
+    <color name="identity_caution">#A84A00</color>
+    <color name="identity_neutral">#6F7975</color>
+
+    <!-- Legacy aliases used by existing drawables / code. -->
+    <color name="ink">@color/m3_on_surface</color>
+    <color name="ink_soft">@color/m3_on_surface_variant</color>
+    <color name="muted">@color/m3_on_surface_variant</color>
+    <color name="surface_bg">@color/m3_surface</color>
+    <color name="camera_bg">@color/m3_camera_surface</color>
+    <color name="brand_blue">@color/m3_tertiary</color>
+    <color name="brand_blue_dark">#07556B</color>
+    <color name="brand_teal">@color/m3_primary</color>
+    <color name="brand_teal_dark">#005B50</color>
+    <color name="brand_teal_soft">@color/m3_primary_container</color>
+    <color name="brand_blue_soft">@color/m3_tertiary_container</color>
+    <color name="saved_green">@color/m3_primary</color>
+    <color name="saved_green_bg">@color/m3_success_container</color>
+    <color name="warn_orange">@color/identity_caution</color>
+    <color name="warn_bg">@color/m3_warning_container</color>
+    <color name="danger_red">@color/m3_error</color>
+    <color name="danger_bg">@color/m3_error_container</color>
+    <color name="card_border">@color/m3_outline_variant</color>
+    <color name="divider">@color/m3_outline_variant</color>
+    <color name="input_bg">@color/m3_surface_container_lowest</color>
+    <color name="key_bg">@color/m3_surface_container_high</color>
+    <color name="key_shadow">@color/m3_outline_variant</color>
+    <color name="key_pressed">@color/m3_primary_container</color>
+    <color name="suggestion_bar">@color/m3_surface_container_low</color>
+</resources>

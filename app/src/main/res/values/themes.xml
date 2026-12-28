@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.GradeScanLocal" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/m3_primary</item>
+        <item name="colorPrimaryDark">@color/m3_surface</item>
+        <item name="colorAccent">@color/m3_primary</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowBackground">@color/m3_surface</item>
+        <item name="android:statusBarColor">@color/m3_surface</item>
+        <item name="android:navigationBarColor">@color/m3_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:colorBackground">@color/m3_surface</item>
+    </style>
+
+    <!-- Trampoline for opening xls/xlsx from WeChat/other apps: no visible UI of its own. -->
+    <style name="Theme.GradeScanLocal.Transparent" parent="Theme.GradeScanLocal">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

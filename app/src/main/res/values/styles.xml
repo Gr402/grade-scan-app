@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- GradeScan type scale derived from Material 3 semantic roles. -->
+    <style name="TextAppearance.GradeScan.HeadlineLarge" parent="">
+        <item name="android:textSize">30sp</item>
+        <item name="android:textColor">@color/m3_on_surface</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="TextAppearance.GradeScan.TitleLarge" parent="">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">@color/m3_on_surface</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="TextAppearance.GradeScan.TitleMedium" parent="">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/m3_on_surface</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="TextAppearance.GradeScan.BodyMedium" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/m3_on_surface_variant</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <style name="TextAppearance.GradeScan.BodySmall" parent="">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/m3_on_surface_variant</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <style name="TextAppearance.GradeScan.LabelLarge" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/m3_on_surface</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="TextAppearance.GradeScan.LabelMedium" parent="">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/m3_on_surface_variant</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="TextAppearance.GradeScan.LabelSmall" parent="">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/m3_on_surface_variant</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="TextAppearance.GradeScan.NumericKey" parent="">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/key_text</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- Custom numeric keypad keys inherit M3 state/token logic: tonal container -> primary container pressed. -->
+    <style name="ScanKey" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginHorizontal">2dp</item>
+        <item name="android:layout_marginVertical">1dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:background">@drawable/bg_key</item>
+        <item name="android:textAppearance">@style/TextAppearance.GradeScan.NumericKey</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="ScanKeySecondary" parent="ScanKey">
+        <item name="android:textAppearance">@style/TextAppearance.GradeScan.LabelLarge</item>
+        <item name="android:textColor">@color/key_backspace_text</item>
+        <item name="android:background">@drawable/bg_key_backspace</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <!-- Icon-only keypad action (search/history). M3 tonal icon-button colour states,
+         24dp search glyph, and the same >=48dp target as the numeric keys. -->
+    <style name="ScanKeySecondaryIcon" parent="ScanKeySecondary">
+        <item name="android:background">@drawable/bg_key_history</item>
+        <item name="android:src">@drawable/ic_search</item>
+        <item name="android:tint">@color/key_history_icon_tint</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:padding">0dp</item>
+    </style>
+
+</resources>

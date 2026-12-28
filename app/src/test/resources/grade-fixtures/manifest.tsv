@@ -1,0 +1,141 @@
+id	mode	pen	difficulty	expected_values	layout	center_x	center_y
+syn001	two	brick_red	easy	52	top_right	0.8412297887757666	0.21585981920948552
+syn005	two	rose_red	medium	75	lower_left	0.29538186753736306	0.7497850276413072
+syn036	single	brick_red	medium	7		0.3887596989186286	0.3279296107342441
+syn044	hundred	crimson	medium	100		0.7688374842140631	0.12284195262252415
+syn010	two	orange_red	medium	48	top_right	0.7220311052135719	0.13475660884878193
+syn034	single	magenta_red	hard	9		0.4657570988387568	0.21899460334166862
+syn114	two	gel_red	easy	43	top_right	0.8270790355648373	0.1846407016001061
+syn000	two	orange_red	easy	39	top_right	0.7926679935918739	0.162949384650662
+syn015	two	crimson	medium	73	top_right	0.7280638489081522	0.20278276711037463
+syn071	black_ink	rose_red	easy
+syn055	empty	rose_red	medium
+syn058	empty	crimson	hard
+syn092	red_printed_2026	gel_red	medium
+syn017	two	dark_red	easy	30	top_right	0.86208010991847	0.16691768821729275
+syn056	empty	gel_red	easy
+syn135	hundred	brick_red	easy	100		0.6941594578211756	0.14521116768619813
+syn060	empty	orange_red	medium
+syn095	two	crimson	easy	75	top_right	0.855476730566167	0.2051968235656675
+syn041	hundred	orange_red	medium	100		0.8174769429117084	0.22095196133890926
+syn101	two	orange_red	medium	67	top_right	0.8088660987736996	0.13237948372628866
+syn108	two	magenta_red	hard	54	top_right	0.8280467475501555	0.17307634369381478
+syn126	single	dark_red	medium	3		0.6823796095576558	0.32545741110004667
+syn109	two	orange_red	hard	90	top_right	0.7812352099844488	0.2165908254226539
+syn028	two	orange_red	medium	33	top_right	0.7537574147434941	0.175520614146885
+syn052	multiple	gel_red	easy	36,63
+syn038	single	rose_red	easy	4		0.42617507034058666	0.1263270252218641
+syn137	hundred	rose_red	easy	100		0.8384229784899251	0.25098680760121883
+syn051	multiple	dark_red	medium	39,53
+syn113	two	magenta_red	medium	24	top_right	0.8290321249101102	0.1725020282019037
+syn003	two	crimson	easy	62	top_right	0.7391082817823579	0.20486459734354873
+syn138	hundred	brick_red	medium	100		0.8537915255766579	0.26275503822189983
+syn122	two	gel_red	easy	84	upper_mid	0.5758046927382926	0.19298313705023568
+syn075	check_only	orange_red	easy
+syn087	underline_plus_score	dark_red	easy	89	top_right	0.8590644249759778	0.1400494519033697
+syn115	two	crimson	medium	20	right_mid	0.8287740891999567	0.39558679052937834
+syn104	two	dark_red	easy	13	top_right	0.7564654874481046	0.17740262054907954
+syn134	hundred	brick_red	easy	100		0.8545661712301748	0.25874561936765483
+syn133	single	dark_red	medium	1		0.7384846734090555	0.1366012462136434
+syn049	multiple	brick_red	easy	58,99
+syn004	two	orange_red	hard	56	top_right	0.8561990395285247	0.1575874319297687
+syn020	two	orange_red	easy	88	upper_mid	0.45870059792130863	0.15999182079726773
+syn033	single	rose_red	easy	9		0.7954463824818219	0.22699760376478711
+syn024	two	crimson	medium	43	top_right	0.7307534642045284	0.21805374646666736
+syn069	black_ink	orange_red	easy
+syn081	underline_only	magenta_red	medium
+syn053	multiple	crimson	easy	99,39
+syn037	single	rose_red	medium	0		0.2164216106575929	0.6136226208717908
+syn064	blue_ink	brick_red	easy
+syn011	two	orange_red	easy	67	top_right	0.8048584270196275	0.11779743935929873
+syn106	two	brick_red	medium	99	top_right	0.8030705351015478	0.1604076942800328
+syn136	hundred	gel_red	medium	100		0.7285055367785747	0.17099322984403786
+syn131	single	magenta_red	medium	5		0.3533840492834698	0.5490540754921336
+syn057	empty	dark_red	medium
+syn100	two	gel_red	medium	48	top_right	0.7708202613188921	0.12321052782682093
+syn119	two	gel_red	medium	18	right_mid	0.807500174720355	0.5174678547968224
+syn054	empty	rose_red	medium
+syn002	two	rose_red	medium	12	top_right	0.8409034261114166	0.11839073574548209
+syn079	underline_only	rose_red	easy
+syn103	two	gel_red	medium	85	lower_left	0.27377107580775206	0.8237062804528466
+syn074	check_only	orange_red	easy
+syn086	underline_plus_score	magenta_red	easy	89	top_right	0.7448428982073858	0.1474368959033454
+syn091	red_printed_2026	magenta_red	easy
+syn035	single	rose_red	medium	8		0.23787575614706166	0.6054936198340151
+syn073	check_only	crimson	easy
+syn027	two	rose_red	medium	97	top_right	0.7333723824445483	0.1906082777763177
+syn025	two	dark_red	easy	20	upper_mid	0.4808297140717591	0.12039629894587178
+syn112	two	dark_red	medium	93	top_right	0.8319166277194593	0.17684806891882468
+syn098	two	orange_red	medium	31	top_right	0.7293534958316054	0.13836003734277655
+syn070	black_ink	crimson	hard
+syn076	check_only	magenta_red	medium
+syn120	two	rose_red	medium	49	top_right	0.8697868637745771	0.12915249939939913
+syn124	two	crimson	easy	40	left_mid	0.257348877791847	0.3686531579086219
+syn077	check_only	magenta_red	medium
+syn130	single	orange_red	easy	4		0.6885782226700903	0.4829870925643259
+syn125	two	magenta_red	medium	25	top_right	0.7403782792477923	0.13972805543214636
+syn078	underline_only	rose_red	easy
+syn111	two	magenta_red	medium	10	top_right	0.7778693538418143	0.2361822299372406
+syn072	check_only	gel_red	medium
+syn030	two	crimson	easy	49	top_right	0.7233978384654925	0.18520804311357525
+syn110	two	magenta_red	easy	88	top_right	0.7756444968960271	0.23701112242817457
+syn029	two	dark_red	medium	18	left_mid	0.24668665354847144	0.4518940038973637
+syn008	two	gel_red	easy	31	lower_left	0.2624099503016302	0.859771651845692
+syn062	blue_ink	rose_red	hard
+syn026	two	dark_red	medium	46	top_right	0.7982120933052818	0.20816935894969663
+syn018	two	rose_red	medium	54	center	0.5736903031553453	0.4223094365944792
+syn009	two	rose_red	easy	76	upper_mid	0.5725110565861071	0.140966835954336
+syn040	hundred	dark_red	medium	100		0.673200009152385	0.13199983912030283
+syn089	underline_plus_score	gel_red	medium	48	top_right	0.7264854757232347	0.12811050143995995
+syn022	two	brick_red	medium	93	left_mid	0.2606982926532453	0.45452288525326845
+syn090	underline_plus_score	magenta_red	easy	81	lower_left	0.2730788387081048	0.7011426219665513
+syn107	two	brick_red	medium	30	lower_left	0.3582753638968571	0.705951169332664
+syn139	hundred	orange_red	medium	100		0.7655993872754968	0.24692711873863749
+syn059	empty	orange_red	medium
+syn045	hundred	gel_red	medium	100		0.8525577993530831	0.18983290506263495
+syn066	blue_ink	magenta_red	easy
+syn102	two	gel_red	medium	63	top_right	0.8051046622949939	0.2197613258446962
+syn128	single	magenta_red	medium	2		0.37557850960683115	0.4821638968866703
+syn093	red_printed_2026	magenta_red	medium
+syn096	two	gel_red	medium	27	top_right	0.7377327493776847	0.2203076779988114
+syn085	check_plus_score	rose_red	medium	59	top_right	0.8641824096413891	0.23341585523736078
+syn021	two	brick_red	easy	10	right_mid	0.8394670262796005	0.4873032268922815
+syn088	underline_plus_score	orange_red	hard	82	top_right	0.8539115617631836	0.12112114217393703
+syn105	two	magenta_red	hard	73	lower_left	0.23721594601411378	0.8225939285023747
+syn083	check_plus_score	crimson	medium	66	top_right	0.8472096969830591	0.12554533741679563
+syn094	two	dark_red	easy	56	top_right	0.810518313868885	0.22046981749154265
+syn014	two	gel_red	medium	13	top_right	0.8143449142007694	0.21990322116465336
+syn019	two	rose_red	easy	90	top_right	0.7597826950118507	0.23104561590351835
+syn048	multiple	orange_red	medium	24,32
+syn067	blue_ink	gel_red	easy
+syn063	blue_ink	gel_red	hard
+syn127	single	dark_red	easy	5		0.276440627193041	0.39812176708118574
+syn013	two	gel_red	medium	85	left_mid	0.20745063233845373	0.36540122730287905
+syn097	two	crimson	hard	36	top_right	0.835203471968975	0.17832571923980362
+syn012	two	crimson	hard	63	top_right	0.8497491083207701	0.18126302578717132
+syn132	single	rose_red	hard	7		0.39868190865723285	0.6137392398353722
+syn068	black_ink	dark_red	medium
+syn031	two	rose_red	hard	21	top_right	0.751554771385561	0.20491064948013576
+syn065	blue_ink	gel_red	hard
+syn032	single	rose_red	medium	4		0.7869293292964994	0.6029033706551932
+syn129	single	orange_red	medium	2		0.3639840144287099	0.1408823482375378
+syn050	multiple	dark_red	medium	79,25
+syn080	underline_only	magenta_red	medium
+syn121	two	magenta_red	easy	21	right_mid	0.7311649496210235	0.5368522725144291
+syn047	multiple	gel_red	medium	52,20
+syn099	two	brick_red	medium	76	top_right	0.7752303885750321	0.1219073689913388
+syn039	single	gel_red	easy	2		0.6275957201718507	0.40496183088782367
+syn117	two	brick_red	hard	97	top_right	0.748198181888133	0.2132501117103999
+syn082	check_plus_score	brick_red	easy	66	top_right	0.8102041749660513	0.14763341101089728
+syn084	check_plus_score	crimson	easy	49	left_mid	0.2088300943322224	0.39146345151792683
+syn042	hundred	crimson	easy	100		0.8344498979630464	0.2409892900693577
+syn016	two	rose_red	hard	99	right_mid	0.8848924561590283	0.5432478868974534
+syn046	multiple	orange_red	medium	61,37
+syn007	two	rose_red	medium	36	top_right	0.7720257615365276	0.24130305387776224
+syn043	hundred	magenta_red	hard	100		0.6730782068842927	0.20891846062909003
+syn061	empty	dark_red	medium
+syn006	two	gel_red	hard	27	upper_mid	0.6439046149927508	0.1880502034281894
+syn118	two	orange_red	medium	33	right_mid	0.7751887855908427	0.52044309622607
+syn123	two	crimson	medium	58	lower_left	0.41670942319332105	0.757581900040202
+syn023	two	magenta_red	easy	24	right_mid	0.741673772251937	0.5407554026432099
+syn116	two	rose_red	easy	46	top_right	0.7542206410958404	0.1659505719863597

@@ -1,0 +1,23 @@
+.gradle/
+.kotlin/
+.tmp/
+.testdata/
+.toolchain/
+local.properties
+**/build/
+*.iml
+.idea/
+*.jks
+*.keystore
+
+# Never commit real rosters, grades, exports, databases or installed artifacts.
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+*.db
+*.sqlite
+*.sqlite3
+*.zip
+*.apk
+*.aab

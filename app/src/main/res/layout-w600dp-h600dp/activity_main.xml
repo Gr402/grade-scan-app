@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Wide-window adaptive layout (w>=600dp AND h>=600dp, portrait/resizable): a two-pane
+  supporting layout. Left: camera hero (aspect follows actual camera frame) + current student.
+  Right: the tonal grade/keypad control pane. History and identity search live in the LEFT
+  drawer (view_side_drawer.xml), camera/task settings live in the RIGHT "设置" drawer
+  (view_right_drawer.xml) opened from the camera card's bottom-right gear button, never as a
+  permanent strip. Portrait-only scanning orientation
+  is retained on phones (camera ergonomics); large windows get real extra context, not stretched cards.
+-->
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/drawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/m3_surface">
+
+    <LinearLayout
+        android:id="@+id/mainColumn"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp">
+
+        <LinearLayout
+            android:id="@+id/leftPane"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.05"
+            android:orientation="vertical">
+
+            <!-- Shared recognition ROI: same crop feeds identity OCR and red score vision. -->
+            <com.gradescan.local.ui.CameraFrameLayout
+                android:id="@+id/cameraRegion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_camera_frame"
+                android:clipToOutline="true"
+                android:elevation="0dp"
+                android:foreground="@drawable/bg_camera_status_border">
+
+                <androidx.camera.view.PreviewView
+                    android:id="@+id/previewView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <com.gradescan.local.ui.RoiOverlayView
+                    android:id="@+id/roiOverlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <TextView
+                    android:id="@+id/cameraStatusChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|start"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_chip"
+                    android:ellipsize="end"
+                    android:maxWidth="170dp"
+                    android:maxLines="2"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="8dp"
+                    android:text="等待题头或红笔成绩进入识别区"
+                    android:textColor="@color/m3_on_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/frameInfo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|start"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="60dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_frame_info"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="5dp"
+                    android:text="CameraX · 本机离线识别"
+                    android:textColor="@color/m3_inverse_on_surface"
+                    android:textSize="10sp" />
+
+                <ImageView
+                    android:id="@+id/settingsButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="bottom|end"
+                    android:layout_marginEnd="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_menu_button"
+                    android:clickable="true"
+                    android:contentDescription="打开设置：相机辅助、红笔推荐、任务与名单"
+                    android:focusable="true"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_settings"
+                    android:tint="@color/menu_icon_text" />
+            </com.gradescan.local.ui.CameraFrameLayout>
+
+            <!-- Current student: compact typographic summary. Identity accent is also the camera border. -->
+            <LinearLayout
+                android:id="@+id/currentRegion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingVertical="2dp">
+
+                <TextView
+                    android:id="@+id/currentName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="等待扫描学生"
+                    android:textAppearance="@style/TextAppearance.GradeScan.TitleLarge"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/currentClass"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="班级：—"
+                    android:textAppearance="@style/TextAppearance.GradeScan.BodyMedium"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/currentNumber"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="0dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="学号：—"
+                    android:textAppearance="@style/TextAppearance.GradeScan.BodyMedium"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/currentIdentityState"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="身份：等待可录入状态"
+                    android:textAppearance="@style/TextAppearance.GradeScan.LabelMedium"
+                    android:textColor="@color/identity_pending" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <ScrollView
+            android:id="@+id/rightPane"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="16dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="12dp">
+
+            <!-- Single tonal control surface: grade strip, OCR suggestions and custom numeric keypad. -->
+            <LinearLayout
+                android:id="@+id/inputRegion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginBottom="8dp"
+
+                android:background="@drawable/bg_input_card"
+                android:orientation="vertical"
+                android:paddingHorizontal="10dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="7dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/gradeDisplay"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:accessibilityLiveRegion="polite"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="当前成绩 —"
+                        android:textColor="@color/m3_on_surface"
+                        android:textSize="32sp"
+                        android:textStyle="bold"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <TextView
+                        android:id="@+id/saveStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_status_pill"
+                        android:includeFontPadding="false"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="6dp"
+                        android:text="已保存"
+                        android:textColor="@color/m3_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <HorizontalScrollView
+                        android:id="@+id/suggestionScroll"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_suggestion_bar"
+                        android:clipToPadding="false"
+                        android:fillViewport="false"
+                        android:overScrollMode="never"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="5dp"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:id="@+id/suggestionRow"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/suggestionLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:includeFontPadding="false"
+                                android:singleLine="true"
+                                android:text="等待红笔成绩"
+                                android:textColor="@color/m3_primary"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </HorizontalScrollView>
+
+                    <TextView
+                        android:id="@+id/scanStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:ellipsize="end"
+                        android:gravity="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="2"
+                        android:maxWidth="118dp"
+                        android:text="自动保存"
+                        android:textColor="@color/m3_on_surface_variant"
+                        android:textSize="10sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/keypad"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+
+                        android:orientation="horizontal">
+                        <TextView android:id="@+id/key1" style="@style/ScanKey" android:text="1" />
+                        <TextView android:id="@+id/key2" style="@style/ScanKey" android:text="2" />
+                        <TextView android:id="@+id/key3" style="@style/ScanKey" android:text="3" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+
+                        android:orientation="horizontal">
+                        <TextView android:id="@+id/key4" style="@style/ScanKey" android:text="4" />
+                        <TextView android:id="@+id/key5" style="@style/ScanKey" android:text="5" />
+                        <TextView android:id="@+id/key6" style="@style/ScanKey" android:text="6" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+
+                        android:orientation="horizontal">
+                        <TextView android:id="@+id/key7" style="@style/ScanKey" android:text="7" />
+                        <TextView android:id="@+id/key8" style="@style/ScanKey" android:text="8" />
+                        <TextView android:id="@+id/key9" style="@style/ScanKey" android:text="9" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+
+                        android:orientation="horizontal">
+                    <ImageButton
+                        android:id="@+id/keyHistory"
+                        style="@style/ScanKeySecondaryIcon"
+                        android:contentDescription="打开学生搜索与历史记录" />
+                        <TextView
+                            android:id="@+id/keyCapture"
+                            style="@style/ScanKeySecondary"
+                            android:contentDescription="学习模式：拍下当前识别区内的成绩"
+                            android:text="拍照"
+                            android:visibility="gone" />
+                        <TextView android:id="@+id/key0" style="@style/ScanKey" android:text="0" />
+                        <TextView
+                            android:id="@+id/keyBackspace"
+                            style="@style/ScanKeySecondary"
+                            android:contentDescription="退格删除一位，长按清空当前成绩"
+                            android:text="退格" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+    <include
+        layout="@layout/view_side_drawer"
+        android:layout_width="336dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start" />
+
+    <include
+        layout="@layout/view_right_drawer"
+        android:layout_width="336dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end" />
+</androidx.drawerlayout.widget.DrawerLayout>

@@ -1,0 +1,1828 @@
+{
+ "synthetic_only": true,
+ "note": "Font-rendered synthetic red-ink frames; NOT real teacher handwriting; no student data",
+ "seed": 2026122602,
+ "width": 960,
+ "height": 1280,
+ "count": 140,
+ "entries": [
+  {
+   "id": "syn001",
+   "mode": "two",
+   "pen": "brick_red",
+   "difficulty": "easy",
+   "expected_values": [
+    52
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8412297887757666,
+    0.21585981920948552
+   ]
+  },
+  {
+   "id": "syn005",
+   "mode": "two",
+   "pen": "rose_red",
+   "difficulty": "medium",
+   "expected_values": [
+    75
+   ],
+   "expected_layout": "lower_left",
+   "center_norm": [
+    0.29538186753736306,
+    0.7497850276413072
+   ]
+  },
+  {
+   "id": "syn036",
+   "mode": "single",
+   "pen": "brick_red",
+   "difficulty": "medium",
+   "expected_values": [
+    7
+   ],
+   "single_digit": true,
+   "center_norm": [
+    0.3887596989186286,
+    0.3279296107342441
+   ]
+  },
+  {
+   "id": "syn044",
+   "mode": "hundred",
+   "pen": "crimson",
+   "difficulty": "medium",
+   "expected_values": [
+    100
+   ],
+   "center_norm": [
+    0.7688374842140631,
+    0.12284195262252415
+   ]
+  },
+  {
+   "id": "syn010",
+   "mode": "two",
+   "pen": "orange_red",
+   "difficulty": "medium",
+   "expected_values": [
+    48
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7220311052135719,
+    0.13475660884878193
+   ]
+  },
+  {
+   "id": "syn034",
+   "mode": "single",
+   "pen": "magenta_red",
+   "difficulty": "hard",
+   "expected_values": [
+    9
+   ],
+   "single_digit": true,
+   "center_norm": [
+    0.4657570988387568,
+    0.21899460334166862
+   ]
+  },
+  {
+   "id": "syn114",
+   "mode": "two",
+   "pen": "gel_red",
+   "difficulty": "easy",
+   "expected_values": [
+    43
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8270790355648373,
+    0.1846407016001061
+   ]
+  },
+  {
+   "id": "syn000",
+   "mode": "two",
+   "pen": "orange_red",
+   "difficulty": "easy",
+   "expected_values": [
+    39
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7926679935918739,
+    0.162949384650662
+   ]
+  },
+  {
+   "id": "syn015",
+   "mode": "two",
+   "pen": "crimson",
+   "difficulty": "medium",
+   "expected_values": [
+    73
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7280638489081522,
+    0.20278276711037463
+   ]
+  },
+  {
+   "id": "syn071",
+   "mode": "black_ink",
+   "pen": "rose_red",
+   "difficulty": "easy",
+   "expected_values": [],
+   "negative_ink": "black_ink"
+  },
+  {
+   "id": "syn055",
+   "mode": "empty",
+   "pen": "rose_red",
+   "difficulty": "medium",
+   "expected_values": [],
+   "negative_ink": "none"
+  },
+  {
+   "id": "syn058",
+   "mode": "empty",
+   "pen": "crimson",
+   "difficulty": "hard",
+   "expected_values": [],
+   "negative_ink": "none"
+  },
+  {
+   "id": "syn092",
+   "mode": "red_printed_2026",
+   "pen": "gel_red",
+   "difficulty": "medium",
+   "expected_values": [],
+   "negative_ink": "red_4_glyphs"
+  },
+  {
+   "id": "syn017",
+   "mode": "two",
+   "pen": "dark_red",
+   "difficulty": "easy",
+   "expected_values": [
+    30
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.86208010991847,
+    0.16691768821729275
+   ]
+  },
+  {
+   "id": "syn056",
+   "mode": "empty",
+   "pen": "gel_red",
+   "difficulty": "easy",
+   "expected_values": [],
+   "negative_ink": "none"
+  },
+  {
+   "id": "syn135",
+   "mode": "hundred",
+   "pen": "brick_red",
+   "difficulty": "easy",
+   "expected_values": [
+    100
+   ],
+   "center_norm": [
+    0.6941594578211756,
+    0.14521116768619813
+   ]
+  },
+  {
+   "id": "syn060",
+   "mode": "empty",
+   "pen": "orange_red",
+   "difficulty": "medium",
+   "expected_values": [],
+   "negative_ink": "none"
+  },
+  {
+   "id": "syn095",
+   "mode": "two",
+   "pen": "crimson",
+   "difficulty": "easy",
+   "expected_values": [
+    75
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.855476730566167,
+    0.2051968235656675
+   ]
+  },
+  {
+   "id": "syn041",
+   "mode": "hundred",
+   "pen": "orange_red",
+   "difficulty": "medium",
+   "expected_values": [
+    100
+   ],
+   "center_norm": [
+    0.8174769429117084,
+    0.22095196133890926
+   ]
+  },
+  {
+   "id": "syn101",
+   "mode": "two",
+   "pen": "orange_red",
+   "difficulty": "medium",
+   "expected_values": [
+    67
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8088660987736996,
+    0.13237948372628866
+   ]
+  },
+  {
+   "id": "syn108",
+   "mode": "two",
+   "pen": "magenta_red",
+   "difficulty": "hard",
+   "expected_values": [
+    54
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8280467475501555,
+    0.17307634369381478
+   ]
+  },
+  {
+   "id": "syn126",
+   "mode": "single",
+   "pen": "dark_red",
+   "difficulty": "medium",
+   "expected_values": [
+    3
+   ],
+   "single_digit": true,
+   "center_norm": [
+    0.6823796095576558,
+    0.32545741110004667
+   ]
+  },
+  {
+   "id": "syn109",
+   "mode": "two",
+   "pen": "orange_red",
+   "difficulty": "hard",
+   "expected_values": [
+    90
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7812352099844488,
+    0.2165908254226539
+   ]
+  },
+  {
+   "id": "syn028",
+   "mode": "two",
+   "pen": "orange_red",
+   "difficulty": "medium",
+   "expected_values": [
+    33
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7537574147434941,
+    0.175520614146885
+   ]
+  },
+  {
+   "id": "syn052",
+   "mode": "multiple",
+   "pen": "gel_red",
+   "difficulty": "easy",
+   "expected_values": [
+    36,
+    63
+   ],
+   "multi": true,
+   "centers_norm": [
+    [
+     0.8010627211569399,
+     0.18768223976551465
+    ],
+    [
+     0.23949254201524944,
+     0.6957485260024969
+    ]
+   ]
+  },
+  {
+   "id": "syn038",
+   "mode": "single",
+   "pen": "rose_red",
+   "difficulty": "easy",
+   "expected_values": [
+    4
+   ],
+   "single_digit": true,
+   "center_norm": [
+    0.42617507034058666,
+    0.1263270252218641
+   ]
+  },
+  {
+   "id": "syn137",
+   "mode": "hundred",
+   "pen": "rose_red",
+   "difficulty": "easy",
+   "expected_values": [
+    100
+   ],
+   "center_norm": [
+    0.8384229784899251,
+    0.25098680760121883
+   ]
+  },
+  {
+   "id": "syn051",
+   "mode": "multiple",
+   "pen": "dark_red",
+   "difficulty": "medium",
+   "expected_values": [
+    39,
+    53
+   ],
+   "multi": true,
+   "centers_norm": [
+    [
+     0.7921884593782026,
+     0.1701421938585312
+    ],
+    [
+     0.16988427931723518,
+     0.6790849742337324
+    ]
+   ]
+  },
+  {
+   "id": "syn113",
+   "mode": "two",
+   "pen": "magenta_red",
+   "difficulty": "medium",
+   "expected_values": [
+    24
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8290321249101102,
+    0.1725020282019037
+   ]
+  },
+  {
+   "id": "syn003",
+   "mode": "two",
+   "pen": "crimson",
+   "difficulty": "easy",
+   "expected_values": [
+    62
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7391082817823579,
+    0.20486459734354873
+   ]
+  },
+  {
+   "id": "syn138",
+   "mode": "hundred",
+   "pen": "brick_red",
+   "difficulty": "medium",
+   "expected_values": [
+    100
+   ],
+   "center_norm": [
+    0.8537915255766579,
+    0.26275503822189983
+   ]
+  },
+  {
+   "id": "syn122",
+   "mode": "two",
+   "pen": "gel_red",
+   "difficulty": "easy",
+   "expected_values": [
+    84
+   ],
+   "expected_layout": "upper_mid",
+   "center_norm": [
+    0.5758046927382926,
+    0.19298313705023568
+   ]
+  },
+  {
+   "id": "syn075",
+   "mode": "check_only",
+   "pen": "orange_red",
+   "difficulty": "easy",
+   "expected_values": [],
+   "negative_ink": "red_check"
+  },
+  {
+   "id": "syn087",
+   "mode": "underline_plus_score",
+   "pen": "dark_red",
+   "difficulty": "easy",
+   "expected_values": [
+    89
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8590644249759778,
+    0.1400494519033697
+   ]
+  },
+  {
+   "id": "syn115",
+   "mode": "two",
+   "pen": "crimson",
+   "difficulty": "medium",
+   "expected_values": [
+    20
+   ],
+   "expected_layout": "right_mid",
+   "center_norm": [
+    0.8287740891999567,
+    0.39558679052937834
+   ]
+  },
+  {
+   "id": "syn104",
+   "mode": "two",
+   "pen": "dark_red",
+   "difficulty": "easy",
+   "expected_values": [
+    13
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7564654874481046,
+    0.17740262054907954
+   ]
+  },
+  {
+   "id": "syn134",
+   "mode": "hundred",
+   "pen": "brick_red",
+   "difficulty": "easy",
+   "expected_values": [
+    100
+   ],
+   "center_norm": [
+    0.8545661712301748,
+    0.25874561936765483
+   ]
+  },
+  {
+   "id": "syn133",
+   "mode": "single",
+   "pen": "dark_red",
+   "difficulty": "medium",
+   "expected_values": [
+    1
+   ],
+   "single_digit": true,
+   "center_norm": [
+    0.7384846734090555,
+    0.1366012462136434
+   ]
+  },
+  {
+   "id": "syn049",
+   "mode": "multiple",
+   "pen": "brick_red",
+   "difficulty": "easy",
+   "expected_values": [
+    58,
+    99
+   ],
+   "multi": true,
+   "centers_norm": [
+    [
+     0.7304625260923598,
+     0.15417595373615678
+    ],
+    [
+     0.16372233312804466,
+     0.7929943092390679
+    ]
+   ]
+  },
+  {
+   "id": "syn004",
+   "mode": "two",
+   "pen": "orange_red",
+   "difficulty": "hard",
+   "expected_values": [
+    56
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8561990395285247,
+    0.1575874319297687
+   ]
+  },
+  {
+   "id": "syn020",
+   "mode": "two",
+   "pen": "orange_red",
+   "difficulty": "easy",
+   "expected_values": [
+    88
+   ],
+   "expected_layout": "upper_mid",
+   "center_norm": [
+    0.45870059792130863,
+    0.15999182079726773
+   ]
+  },
+  {
+   "id": "syn033",
+   "mode": "single",
+   "pen": "rose_red",
+   "difficulty": "easy",
+   "expected_values": [
+    9
+   ],
+   "single_digit": true,
+   "center_norm": [
+    0.7954463824818219,
+    0.22699760376478711
+   ]
+  },
+  {
+   "id": "syn024",
+   "mode": "two",
+   "pen": "crimson",
+   "difficulty": "medium",
+   "expected_values": [
+    43
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7307534642045284,
+    0.21805374646666736
+   ]
+  },
+  {
+   "id": "syn069",
+   "mode": "black_ink",
+   "pen": "orange_red",
+   "difficulty": "easy",
+   "expected_values": [],
+   "negative_ink": "black_ink"
+  },
+  {
+   "id": "syn081",
+   "mode": "underline_only",
+   "pen": "magenta_red",
+   "difficulty": "medium",
+   "expected_values": [],
+   "negative_ink": "red_underline"
+  },
+  {
+   "id": "syn053",
+   "mode": "multiple",
+   "pen": "crimson",
+   "difficulty": "easy",
+   "expected_values": [
+    99,
+    39
+   ],
+   "multi": true,
+   "centers_norm": [
+    [
+     0.7732521354367369,
+     0.23619404655658033
+    ],
+    [
+     0.22646024527000158,
+     0.7820564343869044
+    ]
+   ]
+  },
+  {
+   "id": "syn037",
+   "mode": "single",
+   "pen": "rose_red",
+   "difficulty": "medium",
+   "expected_values": [
+    0
+   ],
+   "single_digit": true,
+   "center_norm": [
+    0.2164216106575929,
+    0.6136226208717908
+   ]
+  },
+  {
+   "id": "syn064",
+   "mode": "blue_ink",
+   "pen": "brick_red",
+   "difficulty": "easy",
+   "expected_values": [],
+   "negative_ink": "blue_ink"
+  },
+  {
+   "id": "syn011",
+   "mode": "two",
+   "pen": "orange_red",
+   "difficulty": "easy",
+   "expected_values": [
+    67
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8048584270196275,
+    0.11779743935929873
+   ]
+  },
+  {
+   "id": "syn106",
+   "mode": "two",
+   "pen": "brick_red",
+   "difficulty": "medium",
+   "expected_values": [
+    99
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8030705351015478,
+    0.1604076942800328
+   ]
+  },
+  {
+   "id": "syn136",
+   "mode": "hundred",
+   "pen": "gel_red",
+   "difficulty": "medium",
+   "expected_values": [
+    100
+   ],
+   "center_norm": [
+    0.7285055367785747,
+    0.17099322984403786
+   ]
+  },
+  {
+   "id": "syn131",
+   "mode": "single",
+   "pen": "magenta_red",
+   "difficulty": "medium",
+   "expected_values": [
+    5
+   ],
+   "single_digit": true,
+   "center_norm": [
+    0.3533840492834698,
+    0.5490540754921336
+   ]
+  },
+  {
+   "id": "syn057",
+   "mode": "empty",
+   "pen": "dark_red",
+   "difficulty": "medium",
+   "expected_values": [],
+   "negative_ink": "none"
+  },
+  {
+   "id": "syn100",
+   "mode": "two",
+   "pen": "gel_red",
+   "difficulty": "medium",
+   "expected_values": [
+    48
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7708202613188921,
+    0.12321052782682093
+   ]
+  },
+  {
+   "id": "syn119",
+   "mode": "two",
+   "pen": "gel_red",
+   "difficulty": "medium",
+   "expected_values": [
+    18
+   ],
+   "expected_layout": "right_mid",
+   "center_norm": [
+    0.807500174720355,
+    0.5174678547968224
+   ]
+  },
+  {
+   "id": "syn054",
+   "mode": "empty",
+   "pen": "rose_red",
+   "difficulty": "medium",
+   "expected_values": [],
+   "negative_ink": "none"
+  },
+  {
+   "id": "syn002",
+   "mode": "two",
+   "pen": "rose_red",
+   "difficulty": "medium",
+   "expected_values": [
+    12
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8409034261114166,
+    0.11839073574548209
+   ]
+  },
+  {
+   "id": "syn079",
+   "mode": "underline_only",
+   "pen": "rose_red",
+   "difficulty": "easy",
+   "expected_values": [],
+   "negative_ink": "red_underline"
+  },
+  {
+   "id": "syn103",
+   "mode": "two",
+   "pen": "gel_red",
+   "difficulty": "medium",
+   "expected_values": [
+    85
+   ],
+   "expected_layout": "lower_left",
+   "center_norm": [
+    0.27377107580775206,
+    0.8237062804528466
+   ]
+  },
+  {
+   "id": "syn074",
+   "mode": "check_only",
+   "pen": "orange_red",
+   "difficulty": "easy",
+   "expected_values": [],
+   "negative_ink": "red_check"
+  },
+  {
+   "id": "syn086",
+   "mode": "underline_plus_score",
+   "pen": "magenta_red",
+   "difficulty": "easy",
+   "expected_values": [
+    89
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7448428982073858,
+    0.1474368959033454
+   ]
+  },
+  {
+   "id": "syn091",
+   "mode": "red_printed_2026",
+   "pen": "magenta_red",
+   "difficulty": "easy",
+   "expected_values": [],
+   "negative_ink": "red_4_glyphs"
+  },
+  {
+   "id": "syn035",
+   "mode": "single",
+   "pen": "rose_red",
+   "difficulty": "medium",
+   "expected_values": [
+    8
+   ],
+   "single_digit": true,
+   "center_norm": [
+    0.23787575614706166,
+    0.6054936198340151
+   ]
+  },
+  {
+   "id": "syn073",
+   "mode": "check_only",
+   "pen": "crimson",
+   "difficulty": "easy",
+   "expected_values": [],
+   "negative_ink": "red_check"
+  },
+  {
+   "id": "syn027",
+   "mode": "two",
+   "pen": "rose_red",
+   "difficulty": "medium",
+   "expected_values": [
+    97
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7333723824445483,
+    0.1906082777763177
+   ]
+  },
+  {
+   "id": "syn025",
+   "mode": "two",
+   "pen": "dark_red",
+   "difficulty": "easy",
+   "expected_values": [
+    20
+   ],
+   "expected_layout": "upper_mid",
+   "center_norm": [
+    0.4808297140717591,
+    0.12039629894587178
+   ]
+  },
+  {
+   "id": "syn112",
+   "mode": "two",
+   "pen": "dark_red",
+   "difficulty": "medium",
+   "expected_values": [
+    93
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8319166277194593,
+    0.17684806891882468
+   ]
+  },
+  {
+   "id": "syn098",
+   "mode": "two",
+   "pen": "orange_red",
+   "difficulty": "medium",
+   "expected_values": [
+    31
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7293534958316054,
+    0.13836003734277655
+   ]
+  },
+  {
+   "id": "syn070",
+   "mode": "black_ink",
+   "pen": "crimson",
+   "difficulty": "hard",
+   "expected_values": [],
+   "negative_ink": "black_ink"
+  },
+  {
+   "id": "syn076",
+   "mode": "check_only",
+   "pen": "magenta_red",
+   "difficulty": "medium",
+   "expected_values": [],
+   "negative_ink": "red_check"
+  },
+  {
+   "id": "syn120",
+   "mode": "two",
+   "pen": "rose_red",
+   "difficulty": "medium",
+   "expected_values": [
+    49
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8697868637745771,
+    0.12915249939939913
+   ]
+  },
+  {
+   "id": "syn124",
+   "mode": "two",
+   "pen": "crimson",
+   "difficulty": "easy",
+   "expected_values": [
+    40
+   ],
+   "expected_layout": "left_mid",
+   "center_norm": [
+    0.257348877791847,
+    0.3686531579086219
+   ]
+  },
+  {
+   "id": "syn077",
+   "mode": "check_only",
+   "pen": "magenta_red",
+   "difficulty": "medium",
+   "expected_values": [],
+   "negative_ink": "red_check"
+  },
+  {
+   "id": "syn130",
+   "mode": "single",
+   "pen": "orange_red",
+   "difficulty": "easy",
+   "expected_values": [
+    4
+   ],
+   "single_digit": true,
+   "center_norm": [
+    0.6885782226700903,
+    0.4829870925643259
+   ]
+  },
+  {
+   "id": "syn125",
+   "mode": "two",
+   "pen": "magenta_red",
+   "difficulty": "medium",
+   "expected_values": [
+    25
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7403782792477923,
+    0.13972805543214636
+   ]
+  },
+  {
+   "id": "syn078",
+   "mode": "underline_only",
+   "pen": "rose_red",
+   "difficulty": "easy",
+   "expected_values": [],
+   "negative_ink": "red_underline"
+  },
+  {
+   "id": "syn111",
+   "mode": "two",
+   "pen": "magenta_red",
+   "difficulty": "medium",
+   "expected_values": [
+    10
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7778693538418143,
+    0.2361822299372406
+   ]
+  },
+  {
+   "id": "syn072",
+   "mode": "check_only",
+   "pen": "gel_red",
+   "difficulty": "medium",
+   "expected_values": [],
+   "negative_ink": "red_check"
+  },
+  {
+   "id": "syn030",
+   "mode": "two",
+   "pen": "crimson",
+   "difficulty": "easy",
+   "expected_values": [
+    49
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7233978384654925,
+    0.18520804311357525
+   ]
+  },
+  {
+   "id": "syn110",
+   "mode": "two",
+   "pen": "magenta_red",
+   "difficulty": "easy",
+   "expected_values": [
+    88
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7756444968960271,
+    0.23701112242817457
+   ]
+  },
+  {
+   "id": "syn029",
+   "mode": "two",
+   "pen": "dark_red",
+   "difficulty": "medium",
+   "expected_values": [
+    18
+   ],
+   "expected_layout": "left_mid",
+   "center_norm": [
+    0.24668665354847144,
+    0.4518940038973637
+   ]
+  },
+  {
+   "id": "syn008",
+   "mode": "two",
+   "pen": "gel_red",
+   "difficulty": "easy",
+   "expected_values": [
+    31
+   ],
+   "expected_layout": "lower_left",
+   "center_norm": [
+    0.2624099503016302,
+    0.859771651845692
+   ]
+  },
+  {
+   "id": "syn062",
+   "mode": "blue_ink",
+   "pen": "rose_red",
+   "difficulty": "hard",
+   "expected_values": [],
+   "negative_ink": "blue_ink"
+  },
+  {
+   "id": "syn026",
+   "mode": "two",
+   "pen": "dark_red",
+   "difficulty": "medium",
+   "expected_values": [
+    46
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7982120933052818,
+    0.20816935894969663
+   ]
+  },
+  {
+   "id": "syn018",
+   "mode": "two",
+   "pen": "rose_red",
+   "difficulty": "medium",
+   "expected_values": [
+    54
+   ],
+   "expected_layout": "center",
+   "center_norm": [
+    0.5736903031553453,
+    0.4223094365944792
+   ]
+  },
+  {
+   "id": "syn009",
+   "mode": "two",
+   "pen": "rose_red",
+   "difficulty": "easy",
+   "expected_values": [
+    76
+   ],
+   "expected_layout": "upper_mid",
+   "center_norm": [
+    0.5725110565861071,
+    0.140966835954336
+   ]
+  },
+  {
+   "id": "syn040",
+   "mode": "hundred",
+   "pen": "dark_red",
+   "difficulty": "medium",
+   "expected_values": [
+    100
+   ],
+   "center_norm": [
+    0.673200009152385,
+    0.13199983912030283
+   ]
+  },
+  {
+   "id": "syn089",
+   "mode": "underline_plus_score",
+   "pen": "gel_red",
+   "difficulty": "medium",
+   "expected_values": [
+    48
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7264854757232347,
+    0.12811050143995995
+   ]
+  },
+  {
+   "id": "syn022",
+   "mode": "two",
+   "pen": "brick_red",
+   "difficulty": "medium",
+   "expected_values": [
+    93
+   ],
+   "expected_layout": "left_mid",
+   "center_norm": [
+    0.2606982926532453,
+    0.45452288525326845
+   ]
+  },
+  {
+   "id": "syn090",
+   "mode": "underline_plus_score",
+   "pen": "magenta_red",
+   "difficulty": "easy",
+   "expected_values": [
+    81
+   ],
+   "expected_layout": "lower_left",
+   "center_norm": [
+    0.2730788387081048,
+    0.7011426219665513
+   ]
+  },
+  {
+   "id": "syn107",
+   "mode": "two",
+   "pen": "brick_red",
+   "difficulty": "medium",
+   "expected_values": [
+    30
+   ],
+   "expected_layout": "lower_left",
+   "center_norm": [
+    0.3582753638968571,
+    0.705951169332664
+   ]
+  },
+  {
+   "id": "syn139",
+   "mode": "hundred",
+   "pen": "orange_red",
+   "difficulty": "medium",
+   "expected_values": [
+    100
+   ],
+   "center_norm": [
+    0.7655993872754968,
+    0.24692711873863749
+   ]
+  },
+  {
+   "id": "syn059",
+   "mode": "empty",
+   "pen": "orange_red",
+   "difficulty": "medium",
+   "expected_values": [],
+   "negative_ink": "none"
+  },
+  {
+   "id": "syn045",
+   "mode": "hundred",
+   "pen": "gel_red",
+   "difficulty": "medium",
+   "expected_values": [
+    100
+   ],
+   "center_norm": [
+    0.8525577993530831,
+    0.18983290506263495
+   ]
+  },
+  {
+   "id": "syn066",
+   "mode": "blue_ink",
+   "pen": "magenta_red",
+   "difficulty": "easy",
+   "expected_values": [],
+   "negative_ink": "blue_ink"
+  },
+  {
+   "id": "syn102",
+   "mode": "two",
+   "pen": "gel_red",
+   "difficulty": "medium",
+   "expected_values": [
+    63
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8051046622949939,
+    0.2197613258446962
+   ]
+  },
+  {
+   "id": "syn128",
+   "mode": "single",
+   "pen": "magenta_red",
+   "difficulty": "medium",
+   "expected_values": [
+    2
+   ],
+   "single_digit": true,
+   "center_norm": [
+    0.37557850960683115,
+    0.4821638968866703
+   ]
+  },
+  {
+   "id": "syn093",
+   "mode": "red_printed_2026",
+   "pen": "magenta_red",
+   "difficulty": "medium",
+   "expected_values": [],
+   "negative_ink": "red_4_glyphs"
+  },
+  {
+   "id": "syn096",
+   "mode": "two",
+   "pen": "gel_red",
+   "difficulty": "medium",
+   "expected_values": [
+    27
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7377327493776847,
+    0.2203076779988114
+   ]
+  },
+  {
+   "id": "syn085",
+   "mode": "check_plus_score",
+   "pen": "rose_red",
+   "difficulty": "medium",
+   "expected_values": [
+    59
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8641824096413891,
+    0.23341585523736078
+   ]
+  },
+  {
+   "id": "syn021",
+   "mode": "two",
+   "pen": "brick_red",
+   "difficulty": "easy",
+   "expected_values": [
+    10
+   ],
+   "expected_layout": "right_mid",
+   "center_norm": [
+    0.8394670262796005,
+    0.4873032268922815
+   ]
+  },
+  {
+   "id": "syn088",
+   "mode": "underline_plus_score",
+   "pen": "orange_red",
+   "difficulty": "hard",
+   "expected_values": [
+    82
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8539115617631836,
+    0.12112114217393703
+   ]
+  },
+  {
+   "id": "syn105",
+   "mode": "two",
+   "pen": "magenta_red",
+   "difficulty": "hard",
+   "expected_values": [
+    73
+   ],
+   "expected_layout": "lower_left",
+   "center_norm": [
+    0.23721594601411378,
+    0.8225939285023747
+   ]
+  },
+  {
+   "id": "syn083",
+   "mode": "check_plus_score",
+   "pen": "crimson",
+   "difficulty": "medium",
+   "expected_values": [
+    66
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8472096969830591,
+    0.12554533741679563
+   ]
+  },
+  {
+   "id": "syn094",
+   "mode": "two",
+   "pen": "dark_red",
+   "difficulty": "easy",
+   "expected_values": [
+    56
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.810518313868885,
+    0.22046981749154265
+   ]
+  },
+  {
+   "id": "syn014",
+   "mode": "two",
+   "pen": "gel_red",
+   "difficulty": "medium",
+   "expected_values": [
+    13
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8143449142007694,
+    0.21990322116465336
+   ]
+  },
+  {
+   "id": "syn019",
+   "mode": "two",
+   "pen": "rose_red",
+   "difficulty": "easy",
+   "expected_values": [
+    90
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7597826950118507,
+    0.23104561590351835
+   ]
+  },
+  {
+   "id": "syn048",
+   "mode": "multiple",
+   "pen": "orange_red",
+   "difficulty": "medium",
+   "expected_values": [
+    24,
+    32
+   ],
+   "multi": true,
+   "centers_norm": [
+    [
+     0.7753082210144245,
+     0.21378479833377645
+    ],
+    [
+     0.2958361360497045,
+     0.6683134814110814
+    ]
+   ]
+  },
+  {
+   "id": "syn067",
+   "mode": "blue_ink",
+   "pen": "gel_red",
+   "difficulty": "easy",
+   "expected_values": [],
+   "negative_ink": "blue_ink"
+  },
+  {
+   "id": "syn063",
+   "mode": "blue_ink",
+   "pen": "gel_red",
+   "difficulty": "hard",
+   "expected_values": [],
+   "negative_ink": "blue_ink"
+  },
+  {
+   "id": "syn127",
+   "mode": "single",
+   "pen": "dark_red",
+   "difficulty": "easy",
+   "expected_values": [
+    5
+   ],
+   "single_digit": true,
+   "center_norm": [
+    0.276440627193041,
+    0.39812176708118574
+   ]
+  },
+  {
+   "id": "syn013",
+   "mode": "two",
+   "pen": "gel_red",
+   "difficulty": "medium",
+   "expected_values": [
+    85
+   ],
+   "expected_layout": "left_mid",
+   "center_norm": [
+    0.20745063233845373,
+    0.36540122730287905
+   ]
+  },
+  {
+   "id": "syn097",
+   "mode": "two",
+   "pen": "crimson",
+   "difficulty": "hard",
+   "expected_values": [
+    36
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.835203471968975,
+    0.17832571923980362
+   ]
+  },
+  {
+   "id": "syn012",
+   "mode": "two",
+   "pen": "crimson",
+   "difficulty": "hard",
+   "expected_values": [
+    63
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8497491083207701,
+    0.18126302578717132
+   ]
+  },
+  {
+   "id": "syn132",
+   "mode": "single",
+   "pen": "rose_red",
+   "difficulty": "hard",
+   "expected_values": [
+    7
+   ],
+   "single_digit": true,
+   "center_norm": [
+    0.39868190865723285,
+    0.6137392398353722
+   ]
+  },
+  {
+   "id": "syn068",
+   "mode": "black_ink",
+   "pen": "dark_red",
+   "difficulty": "medium",
+   "expected_values": [],
+   "negative_ink": "black_ink"
+  },
+  {
+   "id": "syn031",
+   "mode": "two",
+   "pen": "rose_red",
+   "difficulty": "hard",
+   "expected_values": [
+    21
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.751554771385561,
+    0.20491064948013576
+   ]
+  },
+  {
+   "id": "syn065",
+   "mode": "blue_ink",
+   "pen": "gel_red",
+   "difficulty": "hard",
+   "expected_values": [],
+   "negative_ink": "blue_ink"
+  },
+  {
+   "id": "syn032",
+   "mode": "single",
+   "pen": "rose_red",
+   "difficulty": "medium",
+   "expected_values": [
+    4
+   ],
+   "single_digit": true,
+   "center_norm": [
+    0.7869293292964994,
+    0.6029033706551932
+   ]
+  },
+  {
+   "id": "syn129",
+   "mode": "single",
+   "pen": "orange_red",
+   "difficulty": "medium",
+   "expected_values": [
+    2
+   ],
+   "single_digit": true,
+   "center_norm": [
+    0.3639840144287099,
+    0.1408823482375378
+   ]
+  },
+  {
+   "id": "syn050",
+   "mode": "multiple",
+   "pen": "dark_red",
+   "difficulty": "medium",
+   "expected_values": [
+    79,
+    25
+   ],
+   "multi": true,
+   "centers_norm": [
+    [
+     0.8387789526113609,
+     0.17593857748629654
+    ],
+    [
+     0.21506251756818695,
+     0.6916495157633233
+    ]
+   ]
+  },
+  {
+   "id": "syn080",
+   "mode": "underline_only",
+   "pen": "magenta_red",
+   "difficulty": "medium",
+   "expected_values": [],
+   "negative_ink": "red_underline"
+  },
+  {
+   "id": "syn121",
+   "mode": "two",
+   "pen": "magenta_red",
+   "difficulty": "easy",
+   "expected_values": [
+    21
+   ],
+   "expected_layout": "right_mid",
+   "center_norm": [
+    0.7311649496210235,
+    0.5368522725144291
+   ]
+  },
+  {
+   "id": "syn047",
+   "mode": "multiple",
+   "pen": "gel_red",
+   "difficulty": "medium",
+   "expected_values": [
+    52,
+    20
+   ],
+   "multi": true,
+   "centers_norm": [
+    [
+     0.7520179685579174,
+     0.23643917437406975
+    ],
+    [
+     0.22492065007680567,
+     0.69890318618959
+    ]
+   ]
+  },
+  {
+   "id": "syn099",
+   "mode": "two",
+   "pen": "brick_red",
+   "difficulty": "medium",
+   "expected_values": [
+    76
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7752303885750321,
+    0.1219073689913388
+   ]
+  },
+  {
+   "id": "syn039",
+   "mode": "single",
+   "pen": "gel_red",
+   "difficulty": "easy",
+   "expected_values": [
+    2
+   ],
+   "single_digit": true,
+   "center_norm": [
+    0.6275957201718507,
+    0.40496183088782367
+   ]
+  },
+  {
+   "id": "syn117",
+   "mode": "two",
+   "pen": "brick_red",
+   "difficulty": "hard",
+   "expected_values": [
+    97
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.748198181888133,
+    0.2132501117103999
+   ]
+  },
+  {
+   "id": "syn082",
+   "mode": "check_plus_score",
+   "pen": "brick_red",
+   "difficulty": "easy",
+   "expected_values": [
+    66
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.8102041749660513,
+    0.14763341101089728
+   ]
+  },
+  {
+   "id": "syn084",
+   "mode": "check_plus_score",
+   "pen": "crimson",
+   "difficulty": "easy",
+   "expected_values": [
+    49
+   ],
+   "expected_layout": "left_mid",
+   "center_norm": [
+    0.2088300943322224,
+    0.39146345151792683
+   ]
+  },
+  {
+   "id": "syn042",
+   "mode": "hundred",
+   "pen": "crimson",
+   "difficulty": "easy",
+   "expected_values": [
+    100
+   ],
+   "center_norm": [
+    0.8344498979630464,
+    0.2409892900693577
+   ]
+  },
+  {
+   "id": "syn016",
+   "mode": "two",
+   "pen": "rose_red",
+   "difficulty": "hard",
+   "expected_values": [
+    99
+   ],
+   "expected_layout": "right_mid",
+   "center_norm": [
+    0.8848924561590283,
+    0.5432478868974534
+   ]
+  },
+  {
+   "id": "syn046",
+   "mode": "multiple",
+   "pen": "orange_red",
+   "difficulty": "medium",
+   "expected_values": [
+    61,
+    37
+   ],
+   "multi": true,
+   "centers_norm": [
+    [
+     0.7306388907831696,
+     0.24085037505578766
+    ],
+    [
+     0.24288333919093535,
+     0.6443873473864108
+    ]
+   ]
+  },
+  {
+   "id": "syn007",
+   "mode": "two",
+   "pen": "rose_red",
+   "difficulty": "medium",
+   "expected_values": [
+    36
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7720257615365276,
+    0.24130305387776224
+   ]
+  },
+  {
+   "id": "syn043",
+   "mode": "hundred",
+   "pen": "magenta_red",
+   "difficulty": "hard",
+   "expected_values": [
+    100
+   ],
+   "center_norm": [
+    0.6730782068842927,
+    0.20891846062909003
+   ]
+  },
+  {
+   "id": "syn061",
+   "mode": "empty",
+   "pen": "dark_red",
+   "difficulty": "medium",
+   "expected_values": [],
+   "negative_ink": "none"
+  },
+  {
+   "id": "syn006",
+   "mode": "two",
+   "pen": "gel_red",
+   "difficulty": "hard",
+   "expected_values": [
+    27
+   ],
+   "expected_layout": "upper_mid",
+   "center_norm": [
+    0.6439046149927508,
+    0.1880502034281894
+   ]
+  },
+  {
+   "id": "syn118",
+   "mode": "two",
+   "pen": "orange_red",
+   "difficulty": "medium",
+   "expected_values": [
+    33
+   ],
+   "expected_layout": "right_mid",
+   "center_norm": [
+    0.7751887855908427,
+    0.52044309622607
+   ]
+  },
+  {
+   "id": "syn123",
+   "mode": "two",
+   "pen": "crimson",
+   "difficulty": "medium",
+   "expected_values": [
+    58
+   ],
+   "expected_layout": "lower_left",
+   "center_norm": [
+    0.41670942319332105,
+    0.757581900040202
+   ]
+  },
+  {
+   "id": "syn023",
+   "mode": "two",
+   "pen": "magenta_red",
+   "difficulty": "easy",
+   "expected_values": [
+    24
+   ],
+   "expected_layout": "right_mid",
+   "center_norm": [
+    0.741673772251937,
+    0.5407554026432099
+   ]
+  },
+  {
+   "id": "syn116",
+   "mode": "two",
+   "pen": "rose_red",
+   "difficulty": "easy",
+   "expected_values": [
+    46
+   ],
+   "expected_layout": "top_right",
+   "center_norm": [
+    0.7542206410958404,
+    0.1659505719863597
+   ]
+  }
+ ]
+}

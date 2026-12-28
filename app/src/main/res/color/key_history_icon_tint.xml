@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M3 tonal icon states: pressed = onSecondary on secondary; disabled = outline; default = onSecondaryContainer. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/m3_on_secondary" android:state_pressed="true" />
+    <item android:color="@color/m3_outline" android:state_enabled="false" />
+    <item android:color="@color/m3_on_secondary_container" />
+</selector>

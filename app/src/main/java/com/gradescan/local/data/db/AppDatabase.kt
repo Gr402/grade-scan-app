@@ -24,6 +24,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun rosterDao(): RosterDao
     abstract fun gradeDao(): GradeDao
     abstract fun scanDao(): ScanDao
+    abstract fun maintenanceDao(): MaintenanceDao
 
     companion object {
         fun build(context: Context): AppDatabase =

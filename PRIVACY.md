@@ -12,15 +12,18 @@
 - 扫描期与结算异常（身份冲突、未扫描、成绩为空等）
 - 本地 OCR 观测/候选、录制日志（如启用相关功能），以及界面设置
 - 仅当用户主动开启“学习/训练模式”并点“拍照”时：当前识别区的裁剪图与元数据，存入 App 私有目录
+- 仅当用户把导出 ZIP 分享到微信时：ZIP 的临时副本保存在 App 私有缓存 `cache/share/`（最多保留最近 3 个导出目录），供 FileProvider 临时只读授权
 
-Android 系统云备份被关闭（`android:allowBackup="false"`）。App **没有** INTERNET / ACCESS_NETWORK_STATE / 存储权限；依赖库清单中若声明这些权限已被显式移除，且未集成广告或分析 SDK。
+Android 系统云备份被关闭（`android:allowBackup="false"`）。App 声明 CAMERA 与 INTERNET，不声明 ACCESS_NETWORK_STATE、存储或文件管理权限，也未集成广告或分析 SDK。核心扫描、识别、录入与导出完全不依赖网络；只有在用户主动点击“检查更新”时才会向 GitHub API 发送匿名 GET 请求获取公开 Release 信息，或在用户点击 GitHub/发布页链接时由系统浏览器打开网页。App 不会上传名单、成绩、原始工作簿或训练样本。GitHub 及浏览器可能按其自身隐私政策记录常规访问日志（如 IP、User-Agent）。
 
 ## 权限
 
 - **CAMERA**：用于扫描学生题头与红笔成绩。
+- **INTERNET**：仅用于用户主动发起的 GitHub Release 更新检查，以及在 App 内点击 GitHub / 发布页链接时打开浏览器。没有后台自动联网、遥测或上传功能。
 - Excel 导入：系统文件选择器授予单个文件的读取 URI，不需要整盘存储权限。
 - ZIP 导出：系统保存器授予单个目标文件的写入 URI，不需要整盘存储权限。
 - 微信等应用的“打开方式”：只读取调用方临时授权的 content URI，并立即复制到 App 私有缓存。
+- 微信分享：ZIP 写入 App 私有缓存 `cache/share/`，通过非导出的 FileProvider 与一次性的只读 URI 授权交给微信；App 不会因此获得微信中的任何数据。
 
 ## 导出 ZIP 会包含什么
 
@@ -39,12 +42,15 @@ Android 系统云备份被关闭（`android:allowBackup="false"`）。App **没�
 ## 删除与留存
 
 - 卸载 App 或在系统设置中清除 App 存储会删除 App 私有数据库、设置、原始工作簿副本、训练样本与缓存（系统不会自动保留云端副本，因为备份已关闭）。
+- 右侧设置 →“数据管理”→“清除已录入数据”会清空当前任务的全部有效成绩、草稿、成绩修订/审计、扫描与 OCR 记录、异常清单和结算记录，并重置学生工作区的激活统计；保留名单、班级、学生工作区、加载的表格任务和原始工作簿私有副本。分享缓存也会被清除。
+- “清除已加载的表格”会移除当前任务及其批次、工作区、成绩、审计、扫描、异常和结算记录；如果名单导入、学生、班级与工作簿不再被其他任务引用，相应数据库行和 App 私有的原始工作簿副本也会被删除。其他任务不受影响。分享缓存也会被清除。
+- 学习/训练模式采集的样本不随上述两个清除操作删除；它们与成绩库、审计和导出包分离。如需彻底删除，可在系统设置中清除 App 存储或卸载 App。
 - 导出的 ZIP、分享到其他 App 的副本，以及用户手动保存的文件不在 App 控制范围内，需要用户自行删除。
 - 建议在测试或完成学期工作后删除不再需要的真实名单与导出包。
 
 ## Debug 构建说明
 
-Debug 构建额外包含仅供开发/自动化测试使用的 FileProvider（`com.gradescan.local.debugfiles`）和调试 Intent 入口；Release 构建不包含该 FileProvider。不要将 debug 测试入口当作生产功能。
+Debug 构建额外包含仅供开发/自动化测试使用的 FileProvider（`com.gradescan.local.debugfiles`）和调试 Intent 入口；该调试 FileProvider 不包含在 Release 构建中。主清单中的 `${applicationId}.fileprovider` 仅暴露 `cache/share/` 下的导出 ZIP，用于用户主动发起的微信分享。不要将 debug 测试入口当作生产功能。
 
 ## 联系方式
 

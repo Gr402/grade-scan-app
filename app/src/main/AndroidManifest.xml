@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- Library manifests (ML Kit telemetry / camera media3) declare network permissions.
-         They are not needed for bundled on-device recognition and are explicitly removed. -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <!-- INTERNET is used only for the user-initiated GitHub Release update check and for opening
+         GitHub links in the browser. Recognition, rosters and grades stay on-device and are never
+         uploaded. ACCESS_NETWORK_STATE (declared by libraries) is not needed and is removed. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera.any" android:required="true" />
@@ -32,6 +33,10 @@
             android:launchMode="singleTop"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ThanksActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
         <!-- WeChat "用其他应用打开 / 更多打开方式", file managers and Share targets.
              MIME types are only legacy .xls / .xlsx; no storage permission is requested.
              VIEW is what WeChat's chat file viewer sends; SEND/SEND_MULTIPLE cover "share to"
@@ -68,5 +73,16 @@
                 <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
             </intent-filter>
         </activity>
+        <!-- Share the generated task ZIP with WeChat. The provider is non-exported and exposes only
+             cacheDir/share/ through short-lived per-URI read grants. -->
+        <provider
+            android:name=".ShareFileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/share_paths" />
+        </provider>
     </application>
 </manifest>

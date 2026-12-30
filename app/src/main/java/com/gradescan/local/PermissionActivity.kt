@@ -17,7 +17,8 @@ import com.gradescan.local.databinding.ActivityPermissionBinding
 /**
  * First-launch camera-permission rationale screen (launcher entry).
  *
- * Normal users need only CAMERA: Excel import uses the system OpenDocument picker and ZIP export
+ * Normal use needs CAMERA for scanning; INTERNET is used only for the user-initiated GitHub
+ * Release check or GitHub links. Excel import uses the system OpenDocument picker and ZIP export
  * uses CreateDocument, both through SAF per-URI grants, so no storage/file-management permission
  * is needed or requested. This screen explains that, opens the system runtime permission dialog,
  * and falls back to the app-details settings page (where the camera switch lives) when the system

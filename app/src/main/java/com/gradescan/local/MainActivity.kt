@@ -2,7 +2,8 @@ package com.gradescan.local
 
 import android.Manifest
 import android.animation.ValueAnimator
-import android.app.AlertDialog
+import android.content.ActivityNotFoundException
+import android.content.ClipData
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
@@ -41,6 +42,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.core.view.GravityCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -50,6 +52,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.appcompat.widget.TooltipCompat
 import com.gradescan.local.camera.CameraScanner
+import com.gradescan.local.data.ExportShareStore
 import com.gradescan.local.data.IncomingRosterStore
 import com.gradescan.local.databinding.ActivityMainBinding
 import com.gradescan.local.domain.ocr.IdentityFieldParser
@@ -59,21 +62,25 @@ import com.gradescan.local.domain.grade.GradeConfidenceLevel
 import com.gradescan.local.domain.grade.GradeFrameObservation
 import com.gradescan.local.domain.grade.GradeSuggestionMode
 import com.gradescan.local.domain.settlement.ExportPackage
+import com.gradescan.local.domain.update.GitHubReleaseChecker
+import com.gradescan.local.domain.update.UpdateCheckResult
 import com.gradescan.local.ui.HistoryItem
+import com.gradescan.local.ui.M3AlertDialog
+import com.gradescan.local.ui.M3DialogAction
+import com.gradescan.local.ui.M3DialogActionRole
 import com.gradescan.local.ui.ScanUiState
 import com.gradescan.local.ui.ScanViewModel
+import com.gradescan.local.ui.StudentHistoryDialog
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.InputStream
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -86,7 +93,6 @@ class MainActivity : AppCompatActivity() {
     private var lastImportToast: String? = null
     private var lastImportErrorToast: String? = null
     private var historySignature: String? = null
-    private var expandedHistoryId: String? = null
     private var suppressCameraForDebug = false
     private var pendingExport: ExportPackage? = null
     private var debugExportNow = false
@@ -97,6 +103,8 @@ class MainActivity : AppCompatActivity() {
     private var redRecommendSwitch: SwitchCompat? = null
     private var trainingRow: View? = null
     private var trainingSwitch: SwitchCompat? = null
+    private var updateCheckInProgress = false
+    private var dataMutationInProgress = false
     /** Debug-only GRADE: items are associated with the most recent injected identity frame. */
     private var lastDebugIdentityFrameSeq = 0L
 
@@ -450,16 +458,19 @@ class MainActivity : AppCompatActivity() {
         val name = pendingName?.takeIf { it.isNotBlank() }
             ?: File(path).name
         if (isFinishing || isDestroyed) return
-        AlertDialog.Builder(this)
-            .setTitle("导入 Excel 名单")
-            .setMessage(
-                "是否将「$name」导入为名单任务？\n\n" +
-                    "导入后会切换到该名单任务；现有任务和成绩仍保留在本机。仅本机解析，不上传。"
-            )
-            .setPositiveButton("导入名单") { _, _ -> importFromCachedIncoming(path, name) }
-            .setNegativeButton("取消") { _, _ -> File(path).delete() }
-            .setOnCancelListener { File(path).delete() }
-            .show()
+        M3AlertDialog(
+            host = this,
+            title = "导入 Excel 名单",
+            message = "是否将「$name」导入为名单任务？\n\n" +
+                "导入后会切换到该名单任务；现有任务和成绩仍保留在本机。仅本机解析，不上传。",
+            actions = listOf(
+                M3DialogAction("取消") { File(path).delete() },
+                M3DialogAction("导入名单", role = M3DialogActionRole.PRIMARY) {
+                    importFromCachedIncoming(path, name)
+                },
+            ),
+            onCancel = { File(path).delete() },
+        ).show()
     }
 
     private fun importFromCachedIncoming(path: String, name: String) {
@@ -616,18 +627,17 @@ class MainActivity : AppCompatActivity() {
         binding.suggestionScroll.contentDescription =
             if (state.trainingModeEnabled) trainingMessage(state) else state.gradeSuggestionMessage
         findViewById<TextView>(R.id.drawerTaskSummary)?.text = if (!state.hasRoster) {
-            "本机离线 · 尚未导入名单"
+            "本机保存 · 尚未导入名单"
         } else {
-            "本机离线 · 已录 ${state.gradedCount}/${state.studentCount} 人"
+            "本机保存 · 已录 ${state.gradedCount}/${state.studentCount} 人"
         }
 
-        // History: collapse on new record/content change; expansion stays inside fixed 10% region.
+        // History list refreshes only when a grade/activation/name actually changes.
         val signature = state.history.joinToString("|") {
             "${it.workspaceId}:${it.gradeValue}:${it.updatedAt}:${it.activationCount}:${it.name}"
         }
         if (signature != historySignature) {
             historySignature = signature
-            expandedHistoryId = null
             renderHistory(state.history)
         }
 
@@ -826,67 +836,6 @@ class MainActivity : AppCompatActivity() {
             historyContent.addView(tv)
             return
         }
-        val expanded = items.firstOrNull { it.workspaceId == expandedHistoryId }
-        if (expanded != null) {
-            val time = expanded.updatedAt?.let { SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date(it)) } ?: "—"
-            val detail = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(dp(10), dp(7), dp(10), dp(6))
-                setBackgroundResource(R.drawable.bg_history_expanded)
-                isClickable = true
-            }
-            val header = LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-            }
-            val name = TextView(this).apply {
-                text = expanded.name
-                textSize = 15f
-                setTypeface(typeface, Typeface.BOLD)
-                setTextColor(getColor(R.color.ink))
-                maxLines = 1
-                ellipsize = android.text.TextUtils.TruncateAt.END
-            }
-            header.addView(name, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-            val grade = TextView(this).apply {
-                val hasGrade = expanded.gradeValue != null
-                text = if (hasGrade) "有效成绩 ${expanded.gradeValue}" else "未录入"
-                textSize = 12f
-                setTypeface(typeface, Typeface.BOLD)
-                setTextColor(getColor(if (hasGrade) R.color.saved_green else R.color.muted))
-                setBackgroundResource(R.drawable.bg_status_pill)
-                backgroundTintList = ColorStateList.valueOf(getColor(if (hasGrade) R.color.saved_green_bg else R.color.surface_bg))
-                setPadding(dp(9), dp(3), dp(9), dp(3))
-                includeFontPadding = false
-            }
-            header.addView(grade)
-            detail.addView(header)
-            val line1 = "班级 ${expanded.className} · 学号 ${expanded.studentNumber ?: "名单未提供"}"
-            val line2 = "已激活 ${expanded.activationCount} 次 · 最近更新 $time"
-            for (line in listOf(line1, line2)) {
-                val tv = TextView(this).apply {
-                    text = line
-                    textSize = 12f
-                    setTextColor(getColor(R.color.ink_soft))
-                    setLineSpacing(0f, 1.08f)
-                    setPadding(0, dp(3), 0, 0)
-                }
-                detail.addView(tv)
-            }
-            val hint = TextView(this).apply {
-                text = "有效值与审计按学生隔离 · 点击收起"
-                textSize = 10.5f
-                setTextColor(getColor(R.color.muted))
-                setPadding(0, dp(3), 0, 0)
-            }
-            detail.addView(hint)
-            detail.setOnClickListener {
-                expandedHistoryId = null
-                renderHistory(items)
-            }
-            historyContent.addView(detail)
-            return
-        }
         for ((idx, item) in items.withIndex()) {
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -921,10 +870,9 @@ class MainActivity : AppCompatActivity() {
                 setTextColor(getColor(if (hasGrade) R.color.saved_green else R.color.muted))
             }
             row.addView(badge)
-            row.setOnClickListener {
-                expandedHistoryId = item.workspaceId
-                renderHistory(items)
-            }
+            row.contentDescription =
+                "${item.name}，${item.className}，成绩 ${item.gradeValue ?: "未录入"}，点按查看成绩历史并修改"
+            row.setOnClickListener { openStudentHistory(item) }
             historyContent.addView(row)
             if (idx != items.lastIndex) {
                 val divider = View(this)
@@ -933,6 +881,32 @@ class MainActivity : AppCompatActivity() {
                     marginStart = dp(8); marginEnd = dp(8)
                 })
             }
+        }
+    }
+
+    private fun openStudentHistory(item: HistoryItem) {
+        closeSideDrawer()
+        lifecycleScope.launch {
+            val detail = runCatching { viewModel.studentHistory(item.studentId) }.getOrNull()
+            if (isFinishing || isDestroyed) return@launch
+            if (detail == null) {
+                Toast.makeText(this@MainActivity, "无法读取该学生的成绩记录", Toast.LENGTH_LONG).show()
+                return@launch
+            }
+            StudentHistoryDialog(
+                host = this@MainActivity,
+                initialDetail = detail,
+                loadDetail = { viewModel.studentHistory(item.studentId) },
+                saveGrade = { value, relatedAuditId ->
+                    viewModel.applyHistoricalGrade(item.studentId, value, relatedAuditId)
+                },
+                onEnterIdentity = { studentId ->
+                    viewModel.manualAssign(studentId)
+                    Toast.makeText(
+                        this@MainActivity, "已进入 ${detail.name} 的身份空间", Toast.LENGTH_SHORT
+                    ).show()
+                },
+            ).show()
         }
     }
 
@@ -1101,6 +1075,23 @@ class MainActivity : AppCompatActivity() {
         addDrawerSection(items, "核对与名单")
         addDrawerItem(items, "异常、结算与导出", R.drawable.ic_warning) { runSettlementAndShow() }
         addDrawerItem(items, "导入或切换 Excel 名单", R.drawable.ic_upload) { openRosterAction() }
+        addDrawerSection(items, "数据管理")
+        addDrawerItem(items, "清除已录入数据", R.drawable.ic_delete, danger = true) {
+            confirmClearEnteredData()
+        }
+        addDrawerItem(items, "清除已加载的表格", R.drawable.ic_delete_sweep, danger = true) {
+            confirmClearLoadedRoster()
+        }
+        addDrawerNote(items, "清除操作不可恢复；已导出或分享到其他 App 的 ZIP 不受影响。")
+        addDrawerSection(items, "关于与支持")
+        addDrawerItem(
+            items, "检查更新", R.drawable.ic_refresh, trailing = "v${ScanViewModel.APP_VERSION}"
+        ) { checkForUpdates() }
+        addDrawerItem(items, "GitHub 主页", R.drawable.ic_github) { openGitHubHome() }
+        addDrawerItem(items, "捐赠与致谢", R.drawable.ic_favorite) {
+            startActivity(Intent(this@MainActivity, ThanksActivity::class.java))
+        }
+        addDrawerNote(items, "仅在点击“检查更新”或打开 GitHub 链接时联网；成绩与名单不会上传。")
     }
 
     private fun addDrawerSwitchRow(
@@ -1130,9 +1121,19 @@ class MainActivity : AppCompatActivity() {
         }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
     }
 
+    private fun addDrawerNote(parent: LinearLayout, text: String) {
+        parent.addView(TextView(this).apply {
+            this.text = text
+            setTextAppearance(R.style.TextAppearance_GradeScan_LabelSmall)
+            setTextColor(getColor(R.color.m3_on_surface_variant))
+            setLineSpacing(0f, 1.15f)
+            setPadding(dp(16), dp(2), dp(16), dp(8))
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+    }
+
     private fun addDrawerItem(
         parent: LinearLayout, title: String, iconRes: Int, trailing: String? = null,
-        closeBefore: Boolean = true, onClick: () -> Unit,
+        closeBefore: Boolean = true, danger: Boolean = false, onClick: () -> Unit,
     ): TextView? {
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -1145,7 +1146,9 @@ class MainActivity : AppCompatActivity() {
         }
         val icon = ImageView(this).apply {
             setImageResource(iconRes)
-            imageTintList = ColorStateList.valueOf(getColor(R.color.m3_on_surface_variant))
+            imageTintList = ColorStateList.valueOf(
+                getColor(if (danger) R.color.m3_error else R.color.m3_on_surface_variant)
+            )
             setPadding(dp(8), dp(8), dp(8), dp(8))
             contentDescription = null
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
@@ -1154,7 +1157,7 @@ class MainActivity : AppCompatActivity() {
         row.addView(TextView(this).apply {
             text = title
             setTextAppearance(R.style.TextAppearance_GradeScan_LabelLarge)
-            setTextColor(getColor(R.color.m3_on_surface))
+            setTextColor(getColor(if (danger) R.color.m3_error else R.color.m3_on_surface))
             includeFontPadding = false
         }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         var statusView: TextView? = null
@@ -1175,6 +1178,261 @@ class MainActivity : AppCompatActivity() {
         parent.addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         return statusView
     }
+
+    private fun confirmClearEnteredData() {
+        val state = viewModel.ui.value
+        if (!state.hasRoster) {
+            Toast.makeText(this, "尚未加载表格", Toast.LENGTH_SHORT).show()
+            return
+        }
+        if (state.gradedCount == 0 && state.scannedCount == 0) {
+            Toast.makeText(this, "当前没有已录入数据", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val message = buildString {
+            append("将清除当前表格“${state.taskTitle ?: "未命名"}”的全部已录入数据：\n")
+            append("• ${state.gradedCount} 个有效成绩、所有草稿、成绩修订与审计记录\n")
+            append("• ${state.scannedCount} 名学生的扫描激活记录、OCR 观察与异常清单\n")
+            append("• 该任务的扫描会话、OCR 候选与结算记录\n\n")
+            append("名单、班级、学生工作区与原始 Excel 副本会保留，可以重新扫描录入。\n")
+            append("已保存或分享到其他 App 的文件不受影响。此操作不可恢复。")
+        }
+        M3AlertDialog(
+            host = this,
+            title = "清除已录入数据？",
+            message = message,
+            actions = listOf(
+                M3DialogAction("取消"),
+                M3DialogAction("清除数据", role = M3DialogActionRole.DANGER) {
+                    performClearEnteredData()
+                },
+            ),
+        ).show()
+    }
+
+    private fun confirmClearLoadedRoster() {
+        val state = viewModel.ui.value
+        if (!state.hasRoster) {
+            Toast.makeText(this, "尚未加载表格", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val message = buildString {
+            append("将从 App 中移除当前加载的表格“${state.taskTitle ?: "未命名"}”：\n")
+            append("• 当前任务、${state.studentCount} 名学生的名单关联和 ${state.classCount} 个班级批次\n")
+            append("• 所有学生工作区、${state.gradedCount} 个有效成绩、草稿、审计、扫描记录与异常清单\n")
+            append("• 如果原始 Excel 没有其他任务使用，也会删除 App 私有副本\n\n")
+            append("其他已导入任务不受影响；已保存或分享到其他 App 的 ZIP/Excel 不受影响。")
+            append("重新导入同一份 Excel 可以恢复名单（成绩不会恢复）。\n")
+            append("此操作不可恢复。")
+        }
+        M3AlertDialog(
+            host = this,
+            title = "清除已加载的表格？",
+            message = message,
+            actions = listOf(
+                M3DialogAction("取消"),
+                M3DialogAction("清除表格", role = M3DialogActionRole.DANGER) {
+                    performClearLoadedRoster()
+                },
+            ),
+        ).show()
+    }
+
+    private fun performClearEnteredData() {
+        if (dataMutationInProgress) {
+            Toast.makeText(this, "正在执行清除操作，请稍候", Toast.LENGTH_SHORT).show()
+            return
+        }
+        dataMutationInProgress = true
+        lifecycleScope.launch {
+            val result = viewModel.clearEnteredData()
+            dataMutationInProgress = false
+            result.onSuccess {
+                pendingExport = null
+                Toast.makeText(this@MainActivity, "已清除当前表格的已录入数据", Toast.LENGTH_LONG).show()
+            }.onFailure { e ->
+                Toast.makeText(
+                    this@MainActivity,
+                    "清除失败：${e.message ?: e.javaClass.simpleName}",
+                    Toast.LENGTH_LONG,
+                ).show()
+            }
+        }
+    }
+
+    private fun performClearLoadedRoster() {
+        if (dataMutationInProgress) {
+            Toast.makeText(this, "正在执行清除操作，请稍候", Toast.LENGTH_SHORT).show()
+            return
+        }
+        dataMutationInProgress = true
+        lifecycleScope.launch {
+            val result = viewModel.clearLoadedRoster()
+            dataMutationInProgress = false
+            result.onSuccess {
+                pendingExport = null
+                Toast.makeText(this@MainActivity, "已清除已加载的表格", Toast.LENGTH_LONG).show()
+            }.onFailure { e ->
+                Toast.makeText(
+                    this@MainActivity,
+                    "清除失败：${e.message ?: e.javaClass.simpleName}",
+                    Toast.LENGTH_LONG,
+                ).show()
+            }
+        }
+    }
+
+    private fun shareExportToWeChat(pkg: ExportPackage) {
+        val bytes = pkg.zipBytes
+        if (bytes == null) {
+            Toast.makeText(this, "导出包为空，无法分享", Toast.LENGTH_LONG).show()
+            return
+        }
+        pendingExport = null
+        lifecycleScope.launch {
+            val prepared = runCatching {
+                withContext(Dispatchers.IO) {
+                    ExportShareStore.prepare(cacheDir, pkg.fileName, bytes)
+                }
+            }
+            prepared.onFailure { e ->
+                Toast.makeText(
+                    this@MainActivity,
+                    "准备微信分享失败：${e.message ?: e.javaClass.simpleName}",
+                    Toast.LENGTH_LONG,
+                ).show()
+                return@launch
+            }
+            val file = prepared.getOrNull() ?: return@launch
+            val uri = runCatching {
+                FileProvider.getUriForFile(this@MainActivity, "$packageName.fileprovider", file)
+            }.getOrElse { e ->
+                Toast.makeText(
+                    this@MainActivity,
+                    "无法准备分享链接：${e.message ?: e.javaClass.simpleName}",
+                    Toast.LENGTH_LONG,
+                ).show()
+                return@launch
+            }
+            val base = Intent(Intent.ACTION_SEND).apply {
+                putExtra(Intent.EXTRA_STREAM, uri)
+                putExtra(Intent.EXTRA_SUBJECT, pkg.fileName)
+                clipData = ClipData.newRawUri("gradescan-export", uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                setPackage("com.tencent.mm")
+            }
+            for (mime in listOf("application/zip", "*/*")) {
+                val intent = Intent(base).setType(mime)
+                try {
+                    runCatching {
+                        grantUriPermission(
+                            "com.tencent.mm", uri, Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        )
+                    }
+                    startActivity(intent)
+                    Toast.makeText(
+                        this@MainActivity, "已打开微信，请选择朋友发送", Toast.LENGTH_LONG
+                    ).show()
+                    return@launch
+                } catch (_: Exception) {
+                    // WeChat may be absent or may not accept the first MIME type; try the next.
+                }
+            }
+            Toast.makeText(
+                this@MainActivity,
+                "无法拉起微信。请确认已安装微信后重试。",
+                Toast.LENGTH_LONG,
+            ).show()
+        }
+    }
+
+    private fun checkForUpdates() {
+        if (updateCheckInProgress) {
+            Toast.makeText(this, "正在检查更新，请稍候", Toast.LENGTH_SHORT).show()
+            return
+        }
+        updateCheckInProgress = true
+        Toast.makeText(this, "正在检查 GitHub Release…", Toast.LENGTH_SHORT).show()
+        lifecycleScope.launch {
+            val update = try {
+                GitHubReleaseChecker.checkForUpdate(ScanViewModel.APP_VERSION)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                UpdateCheckResult.Failure("检查更新失败：${e.message ?: e.javaClass.simpleName}")
+            }
+            updateCheckInProgress = false
+            if (isFinishing || isDestroyed) return@launch
+            when (update) {
+                is UpdateCheckResult.UpdateAvailable -> showUpdateAvailable(update)
+                is UpdateCheckResult.UpToDate -> M3AlertDialog(
+                    host = this@MainActivity,
+                    title = "已是最新版本",
+                    message = "当前版本：v${update.currentVersion}\n" +
+                        (update.latestTag?.let { "GitHub 最新 Release：$it\n" } ?: "") +
+                        "\n未发现比当前版本更新的 Release（包含预发布版）。",
+                    actions = listOf(M3DialogAction("好的")),
+                ).show()
+                is UpdateCheckResult.Failure -> M3AlertDialog(
+                    host = this@MainActivity,
+                    title = "检查更新失败",
+                    message = update.message + "\n\n当前版本：v${ScanViewModel.APP_VERSION}\n" +
+                        "你仍可以打开发布页面手动查看更新。",
+                    actions = listOf(
+                        M3DialogAction("关闭"),
+                        M3DialogAction("打开 Releases", role = M3DialogActionRole.PRIMARY) {
+                            openUrl(GitHubReleaseChecker.RELEASES_PAGE_URL)
+                        },
+                    ),
+                ).show()
+            }
+        }
+    }
+
+    private fun showUpdateAvailable(update: UpdateCheckResult.UpdateAvailable) {
+        val latest = update.latest
+        val notes = latest.body.trim().take(3000).ifEmpty { "（该 Release 没有附带更新说明）" }
+        val message = buildString {
+            append("当前版本：v${update.currentVersion}\n")
+            append("最新版本：${latest.tag}")
+            if (latest.name.isNotBlank() && latest.name != latest.tag) append(" · ${latest.name}")
+            append("\n类型：${if (latest.prerelease) "预发布版（Pre-release）" else "正式版"}\n")
+            latest.publishedAt?.let { append("发布时间：${formatPublishedAt(it)}\n") }
+            append("\n更新说明：\n")
+            append(notes)
+            append(if (latest.body.length > 3000) "\n…（内容已截断，完整说明见发布页）" else "")
+            append("\n\n可在发布页下载 APK，再按系统提示安装。")
+        }
+        M3AlertDialog(
+            host = this,
+            title = "发现新版本 ${latest.tag}",
+            message = message,
+            actions = listOf(
+                M3DialogAction("稍后"),
+                M3DialogAction("打开发布页", role = M3DialogActionRole.PRIMARY) {
+                    openUrl(latest.htmlUrl)
+                },
+            ),
+        ).show()
+    }
+
+    private fun openGitHubHome() {
+        openUrl(GitHubReleaseChecker.REPO_URL)
+    }
+
+    private fun openUrl(url: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, "未找到可打开链接的浏览器", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun formatPublishedAt(raw: String): String = runCatching {
+        java.time.Instant.parse(raw)
+            .atZone(java.time.ZoneId.systemDefault())
+            .format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
+    }.getOrDefault(raw)
 
     private fun toggleTorch() {
         if (!scanner.isActive) {
@@ -1197,10 +1455,14 @@ class MainActivity : AppCompatActivity() {
             append("学生 ${state.studentCount} 人 · 班级 ${state.classCount} 个\n")
             append("已扫描激活：${state.scannedCount} 人 · 已有有效成绩：${state.gradedCount} 人\n")
             if (state.actualFrame.isNotBlank()) append("相机分析帧：${state.actualFrame}\n")
-            append("当前任务仅保存在本机 Room；无网络权限。")
+            append("当前任务仅保存在本机 Room；除主动检查更新或打开 GitHub 链接外不联网，成绩不会上传。")
         }
-        AlertDialog.Builder(this).setTitle("批次信息 / 进度").setMessage(msg)
-            .setPositiveButton("好的", null).show()
+        M3AlertDialog(
+            host = this,
+            title = "批次信息 / 进度",
+            message = msg,
+            actions = listOf(M3DialogAction("好的")),
+        ).show()
     }
 
     private fun showClasses(state: ScanUiState) {
@@ -1209,8 +1471,12 @@ class MainActivity : AppCompatActivity() {
             return
         }
         val msg = state.classes.joinToString("\n") { "${it.name} · ${it.studentCount} 人" }
-        AlertDialog.Builder(this).setTitle("名单与班级（${state.classCount} 个班）")
-            .setMessage(msg).setPositiveButton("关闭", null).show()
+        M3AlertDialog(
+            host = this,
+            title = "名单与班级（${state.classCount} 个班）",
+            message = msg,
+            actions = listOf(M3DialogAction("关闭")),
+        ).show()
     }
 
     private fun runSettlementAndShow() {
@@ -1222,27 +1488,44 @@ class MainActivity : AppCompatActivity() {
         lifecycleScope.launch {
             val result = runCatching { viewModel.buildExportPackage() }
             result.onFailure {
-                AlertDialog.Builder(this@MainActivity).setTitle("结算失败")
-                    .setMessage(it.message ?: it.javaClass.simpleName)
-                    .setPositiveButton("关闭", null).show()
+                M3AlertDialog(
+                    host = this@MainActivity,
+                    title = "结算失败",
+                    message = it.message ?: it.javaClass.simpleName,
+                    actions = listOf(M3DialogAction("关闭")),
+                ).show()
             }.onSuccess { pkg ->
                 if (pkg.status == "BLOCKED" || pkg.zipBytes == null) {
-                    AlertDialog.Builder(this@MainActivity)
-                        .setTitle("禁止结算：存在阻断异常")
-                        .setMessage(pkg.summary + "\n\n阻断项：\n" + pkg.blockerMessages.joinToString("\n").take(2500))
-                        .setPositiveButton("关闭", null).show()
+                    M3AlertDialog(
+                        host = this@MainActivity,
+                        title = "禁止结算：存在阻断异常",
+                        message = pkg.summary + "\n\n阻断项：\n" +
+                            pkg.blockerMessages.joinToString("\n").take(2500),
+                        actions = listOf(M3DialogAction("关闭")),
+                    ).show()
                 } else {
                     pendingExport = pkg
                     val hash = com.gradescan.local.domain.settlement.ExportBuilder.sha256(pkg.zipBytes).take(16)
-                    AlertDialog.Builder(this@MainActivity)
-                        .setTitle("结算结果 · 可生成本地 ZIP")
-                        .setMessage(
-                            pkg.summary + "\n\n文件：${pkg.fileName}\n大小：${pkg.zipBytes.size} 字节\nZIP SHA-256：$hash…\n\n" +
-                                "点击“保存 ZIP”后选择本机位置；包内含 manifest.json、students.json、grades.csv、exceptions.json、audit_log.json，不含训练样本/裁剪图。"
-                        )
-                        .setPositiveButton("保存 ZIP…") { _, _ -> createExportDocument.launch(pkg.fileName) }
-                        .setNegativeButton("取消", null)
-                        .show()
+                    val message = buildString {
+                        append(pkg.summary)
+                        append("\n\n文件：${pkg.fileName}\n大小：${pkg.zipBytes.size} 字节\nZIP SHA-256：$hash…\n\n")
+                        append("包内含 manifest.json、HARNESS_README.md、students.json、grades.csv、exceptions.json、audit_log.json，")
+                        append("以及可用的 source_workbook.xls/xlsx 原始工作簿副本；不含训练样本或裁剪图。\n\n")
+                        append("“保存 ZIP…”使用系统文件选择器；“分享到微信”会把该 ZIP 交给微信分享给朋友。")
+                    }
+                    M3AlertDialog(
+                        host = this@MainActivity,
+                        title = "导出包已就绪",
+                        message = message,
+                        actions = listOf(
+                            M3DialogAction("分享到微信", role = M3DialogActionRole.PRIMARY) {
+                                shareExportToWeChat(pkg)
+                            },
+                            M3DialogAction("保存 ZIP…") { createExportDocument.launch(pkg.fileName) },
+                            M3DialogAction("取消") { pendingExport = null },
+                        ),
+                        onCancel = { pendingExport = null },
+                    ).show()
                 }
             }
         }

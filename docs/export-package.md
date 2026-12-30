@@ -44,7 +44,7 @@ WorkBuddy 等**任意通用 AI Harness 不需要安装“成绩扫码枪”专�
 | `schema_version` / `protocol_version` | 当前 2 |
 | `export_id` | 每次导出新 UUID；与 `settlement_report.export_id` 对应 |
 | `exported_at` | ISO-8601 UTC |
-| `app_version` | 实际构建的 versionName，例如 `0.2.0-beta.1` |
+| `app_version` | 实际构建的 versionName，例如 `0.3.0-beta.1` |
 | `settlement_status` | `CLEAN_EXPORT` / `EXPORT_WITH_EXCEPTIONS` / `BLOCKED`；BLOCKED 不生成 ZIP |
 | `rules_version` | 结算规则版本 `settlement-v1` |
 | `guide_file` | 恒为 `HARNESS_README.md` |

@@ -8,6 +8,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.gradescan.local.GradeScanApp
 import com.gradescan.local.data.ClassSummary
+import com.gradescan.local.data.ExportShareStore
+import com.gradescan.local.data.GradeRepository
 import com.gradescan.local.data.RosterImportResult
 import com.gradescan.local.data.db.AuditEventEntity
 import com.gradescan.local.data.db.ExceptionCaseEntity
@@ -341,6 +343,46 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
         _ui.update { it.copy(trainingPendingCount = 0, trainingLabel = null) }
     }
 
+    private fun idleSuggestionMessage(): String = when {
+        trainingModeEnabled -> "学习模式 · 手动输入真实成绩"
+        effectiveRecommendEnabled -> "等待红笔成绩"
+        else -> "红笔推荐已关闭 · 可在右侧设置中开启"
+    }
+
+    /** Clears every per-student UI field without touching task/roster metadata or camera error. */
+    private fun resetActiveStudentUi() {
+        _ui.update {
+            it.copy(
+                identityState = IdentityState.IDLE,
+                identityLabel = "等待扫描题头",
+                identityReason = "",
+                evidenceText = "",
+                candidates = emptyList(),
+                displayed = null,
+                activeWorkspaceId = null,
+                inputEnabled = false,
+                manualAssigned = false,
+                restored = false,
+                gradeValue = null,
+                revision = 0,
+                draftText = "",
+                saved = true,
+                saveError = null,
+                history = emptyList(),
+                gradedCount = 0,
+                scannedCount = 0,
+                statusMessage = "请把题头姓名放入识别框",
+                gradeSuggestions = emptyList(),
+                gradeSuggestionMode = if (effectiveRecommendEnabled) GradeSuggestionMode.IDLE else GradeSuggestionMode.OFF,
+                gradeSuggestionMessage = idleSuggestionMessage(),
+                gradeRedSeen = false,
+                lastGradeLatencyMs = null,
+                trainingPendingCount = 0,
+                trainingLabel = null,
+            )
+        }
+    }
+
     fun importRoster(fileName: String, bytes: ByteArray) {
         viewModelScope.launch {
             actionMutex.withLock {
@@ -390,6 +432,66 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
         sb.append(" · ${r.format} · ${r.sheetName} · ${r.studentCount} 人 / ${r.classCount} 班")
         if (r.warnings.isNotEmpty()) sb.append(" · 提示：").append(r.warnings.joinToString("；"))
         return sb.toString()
+    }
+
+    // ---------- destructive maintenance (user-confirmed in the UI) ----------
+
+    /**
+     * Clears all grades/drafts/audits/scan activity of the loaded task while keeping the roster,
+     * workspaces, task and app-private source workbook. A fresh scan session is opened afterwards.
+     */
+    suspend fun clearEnteredData(): Result<Unit> = actionMutex.withLock {
+        runCatching {
+            val tid = taskId ?: error("当前没有已加载的表格")
+            _ui.update { it.copy(statusMessage = "正在清除已录入数据…") }
+            debounceJob?.cancel(); debounceJob = null
+            withContext(Dispatchers.IO) {
+                container.dataMaintenance.clearEnteredData(tid, System.currentTimeMillis())
+                ExportShareStore.clear(getApplication<Application>().cacheDir)
+            }
+            resetVolatileState()
+            resetActiveStudentUi()
+            loadActiveTaskLocked()
+            _ui.update { it.copy(statusMessage = "已清除已录入数据 · 名单仍然保留，可重新扫描") }
+        }.onFailure { e ->
+            _ui.update { it.copy(statusMessage = "清除失败：${e.message ?: e.javaClass.simpleName}") }
+        }
+    }
+
+    /**
+     * Removes the loaded task and its roster/workspace rows. Other tasks are preserved; roster and
+     * workbook rows (plus the app-private source workbook file) are removed only when orphaned.
+     */
+    suspend fun clearLoadedRoster(): Result<Unit> = actionMutex.withLock {
+        runCatching {
+            val tid = taskId ?: error("当前没有已加载的表格")
+            _ui.update { it.copy(statusMessage = "正在清除已加载的表格…") }
+            debounceJob?.cancel(); debounceJob = null
+            withContext(Dispatchers.IO) {
+                container.dataMaintenance.clearLoadedRoster(tid)
+                ExportShareStore.clear(getApplication<Application>().cacheDir)
+            }
+            resetVolatileState()
+            rosterIndex = null
+            rosterById = emptyMap()
+            taskId = null
+            sessionId = null
+            engine = null
+            container.prefs.activeTaskId = null
+            container.prefs.lastSessionId = null
+            resetActiveStudentUi()
+            _ui.update {
+                it.copy(
+                    loading = false, hasRoster = false, taskTitle = null, sheetName = "", format = "",
+                    gradeColumnHeader = "", studentCount = 0, classCount = 0,
+                    classes = emptyList(), importBusy = false, importError = null, importMessage = null,
+                    actualFrame = "", lastOcrLatencyMs = null,
+                    statusMessage = "尚未导入名单 · 已清除已加载的表格",
+                )
+            }
+        }.onFailure { e ->
+            _ui.update { it.copy(statusMessage = "清除失败：${e.message ?: e.javaClass.simpleName}") }
+        }
     }
 
     // ---------- camera frames ----------
@@ -1468,6 +1570,120 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    // ---------- student history window ----------
+
+    /**
+     * Reads the PRIMARY workspace of one roster student: identity, current effective grade and
+     * append-only grade revisions. The latest revision that already equals the current grade is
+     * represented by the current card, so it is not repeated in the "earlier history" list.
+     */
+    suspend fun studentHistory(studentId: String): StudentHistoryDetail? = actionMutex.withLock {
+        val tid = taskId ?: return@withLock null
+        val student = rosterById[studentId] ?: return@withLock null
+        val batch = rosterDao.findBatch(tid, student.classId) ?: return@withLock null
+        val workItemId = GradeRepository.primaryWorkItemId(batch.batchId, studentId)
+        val workspace = gradeDao.getWorkspaceByWorkItem(workItemId)
+        val grade = workspace?.let { grades.getGrade(it.workspaceId) }
+        val audits = workspace?.let { scanDao.recentGradeAudits(it.workspaceId, 100) } ?: emptyList()
+        val gradeEvents = audits
+            .filter { it.revision != null }
+            .sortedWith(
+                compareByDescending<AuditEventEntity> { it.revision ?: -1L }
+                    .thenByDescending { it.recordedAt }
+            )
+        val latest = gradeEvents.firstOrNull()
+        val latestMatchesCurrent = grade != null && latest != null &&
+            latest.revision == grade.revision && auditGradeValue(latest.afterJson) == grade.value
+        val historyEvents = if (latestMatchesCurrent) gradeEvents.drop(1) else gradeEvents
+        StudentHistoryDetail(
+            studentId = studentId,
+            name = student.name,
+            className = student.className,
+            studentNumber = student.studentNumber,
+            workspaceId = workspace?.workspaceId,
+            currentValue = grade?.value,
+            currentUpdatedAt = grade?.updatedAt,
+            currentRevision = grade?.revision ?: 0L,
+            currentAuditId = grade?.lastAuditId ?: latest?.auditId,
+            currentSourceLabel = (if (latestMatchesCurrent) latest else gradeEvents.firstOrNull())?.source?.let(::gradeSourceLabel),
+            history = historyEvents.map { event ->
+                GradeHistoryEntry(
+                    auditId = event.auditId,
+                    value = auditGradeValue(event.afterJson),
+                    timestamp = event.recordedAt,
+                    sourceLabel = gradeSourceLabel(event.source),
+                    eventLabel = gradeEventLabel(event.eventType),
+                    revision = event.revision,
+                )
+            },
+        )
+    }
+
+    /**
+     * Applies a history-window edit to the student's PRIMARY workspace. It always appends a new
+     * revision/audit (never rewrites or deletes old events) and only affects the addressed student.
+     * Returns [HistoricalGradeEditResult.changed] = false when the value is already current.
+     */
+    suspend fun applyHistoricalGrade(
+        studentId: String,
+        newValue: Int?,
+        relatedAuditId: String?,
+    ): Result<HistoricalGradeEditResult> = actionMutex.withLock {
+        runCatching {
+            if (newValue != null && newValue !in GradeRules.MIN..GradeRules.MAX) {
+                error("成绩必须在 ${GradeRules.MIN}–${GradeRules.MAX} 之间")
+            }
+            val tid = taskId ?: error("当前没有已加载的表格")
+            val student = rosterById[studentId] ?: error("该学生不在当前名单中")
+            val batch = rosterDao.findBatch(tid, student.classId) ?: error("未找到该学生所属班级批次")
+            val now = System.currentTimeMillis()
+            val workspace = gradeDao.getWorkspaceByWorkItem(
+                GradeRepository.primaryWorkItemId(batch.batchId, studentId)
+            ) ?: grades.ensurePrimaryWorkspace(batch.batchId, studentId, now)
+            val current = grades.getGrade(workspace.workspaceId) ?: error("成绩记录不存在")
+            if (current.value == newValue) {
+                return@runCatching HistoricalGradeEditResult(workspace.workspaceId, newValue, false)
+            }
+            val eventType = when {
+                newValue == null -> "GRADE_CLEARED"
+                current.value == null -> "GRADE_CREATED"
+                else -> "GRADE_RESTORED"
+            }
+            val updated = grades.applyHistoricalEdit(
+                workspaceId = workspace.workspaceId,
+                newValue = newValue,
+                now = now,
+                source = "HISTORY_EDIT",
+                sessionId = sessionId,
+                eventType = eventType,
+                relatedAuditId = relatedAuditId,
+            ) ?: error("无法更新该学生的成绩")
+            if (workspace.workspaceId == activeWorkspaceId) {
+                debounceJob?.cancel(); debounceJob = null
+                editSessionOpen = false
+                muteGradeSuggestionsForManualInputLocked()
+                _ui.update {
+                    it.copy(
+                        gradeValue = updated.value,
+                        revision = updated.revision,
+                        draftText = updated.value?.toString().orEmpty(),
+                        saved = true,
+                        saveError = null,
+                        statusMessage = if (updated.value == null) {
+                            "历史修改已保存 · 当前成绩已清除"
+                        } else {
+                            "历史修改已保存 · 当前有效成绩 ${updated.value}"
+                        },
+                    )
+                }
+            }
+            refreshHistoryAndProgressLocked()
+            HistoricalGradeEditResult(workspace.workspaceId, updated.value, true)
+        }.onFailure { e ->
+            _ui.update { it.copy(statusMessage = "历史修改失败：${e.message ?: e.javaClass.simpleName}") }
+        }
+    }
+
     // ---------- history / progress ----------
 
     private suspend fun refreshHistoryAndProgressLocked() {
@@ -1484,7 +1700,7 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     companion object {
-        const val APP_VERSION = "0.2.0-beta.1"
+        const val APP_VERSION = "0.3.0-beta.1"
         private const val TAG_GRADE = "GradeScanGradeVision"
         const val DEBOUNCE_MS = 300L
         const val ABSENCE_MS = 1200L

@@ -42,7 +42,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="本机离线 · 尚未导入名单"
+                android:text="本机保存 · 尚未导入名单"
                 android:textAppearance="@style/TextAppearance.GradeScan.LabelMedium" />
         </LinearLayout>
 
@@ -156,7 +156,7 @@
                     android:orientation="vertical" />
             </LinearLayout>
 
-            <!-- Query empty: recent departed/graded students, expandable in place. -->
+            <!-- Query empty: recent students; tapping a row opens the student history window. -->
             <LinearLayout
                 android:id="@+id/drawerHistorySection"
                 android:layout_width="match_parent"
@@ -190,6 +190,6 @@
         android:paddingStart="12dp"
         android:paddingTop="10dp"
         android:paddingEnd="12dp"
-        android:text="识别与成绩只保存在这台手机 · 无网络权限"
+        android:text="识别与成绩只保存在这台手机 · 仅主动检查更新时联网"
         android:textAppearance="@style/TextAppearance.GradeScan.LabelSmall" />
 </LinearLayout>

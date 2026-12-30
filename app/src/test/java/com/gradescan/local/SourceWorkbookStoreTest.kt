@@ -58,4 +58,13 @@ class SourceWorkbookStoreTest {
         stored.writeBytes("tampered-bytes".toByteArray())
         assertNull(SourceWorkbookStore.loadVerified(filesDir, "wb-2", "XLS", sha))
     }
+
+    @Test fun clearingTheLoadedTableCanDeleteTheStoredCopy() {
+        assertTrue(SourceWorkbookStore.save(filesDir, "wb-delete", "XLS", "bytes".toByteArray()))
+        val stored = SourceWorkbookStore.fileFor(filesDir, "wb-delete", "XLS")
+        assertTrue(stored.isFile)
+        assertTrue(SourceWorkbookStore.delete(filesDir, "wb-delete", "XLS"))
+        assertFalse(stored.exists())
+        assertFalse(SourceWorkbookStore.delete(filesDir, "wb-delete", "XLS"))
+    }
 }

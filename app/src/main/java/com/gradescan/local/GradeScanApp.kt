@@ -2,6 +2,7 @@ package com.gradescan.local
 
 import android.app.Application
 import android.content.Context
+import com.gradescan.local.data.DataMaintenanceRepository
 import com.gradescan.local.data.GradeRepository
 import com.gradescan.local.data.RosterImporter
 import com.gradescan.local.data.db.AppDatabase
@@ -49,6 +50,7 @@ class AppContainer(context: Context) {
     val db: AppDatabase = AppDatabase.build(appContext)
     val rosterImporter: RosterImporter = RosterImporter(db, appContext.filesDir)
     val gradeRepository: GradeRepository = GradeRepository(db)
+    val dataMaintenance: DataMaintenanceRepository = DataMaintenanceRepository(db, appContext.filesDir)
     val prefs: AppPreferences = AppPreferences(appContext)
     val applicationScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     /** ~0.4 MB pure-Kotlin synthetic digit baseline; loaded lazily on the first red frame. */

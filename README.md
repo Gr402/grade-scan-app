@@ -1,12 +1,12 @@
 # 成绩扫码枪 · GradeScan Local
 
-**Android 本地离线学生名单/成绩采集测试版**（`0.2.0-beta.1`，versionCode 3）
+**Android 本地离线学生名单/成绩采集测试版**（`0.3.0-beta.1`，versionCode 4）
 
 > ⚠️ **早期测试版**：项目仍在验证中，不能替代学校官方阅卷/成绩系统。自动识别和红笔成绩建议可能出错，任何写入正式成绩表的结果都必须由人工复核。请先备份原始文件。
 
 GradeScan Local 是一个 Android 本地应用：导入 Excel 名单，用摄像头识别学生题头（姓名/班级/学号），在手机上录入或接受红笔成绩建议，并把结果导出为 ZIP。导出包带有面向通用 AI Harness 的自描述说明和原始工作簿副本，可按包内说明交给通用 AI 编码代理处理。
 
-**English summary:** GradeScan Local is an experimental, offline-first Android app for scanning student identities from a class roster and collecting/exporting grades. It declares no network permission and keeps its database on the device. Red-pen score recognition is experimental; this is not an official grading system. See the Chinese sections below for details.
+**English summary:** GradeScan Local is an experimental, offline-first Android app for scanning student identities from a class roster and collecting/exporting grades. Scanning, recognition, grades and exports stay on-device. The app declares INTERNET only for a user-initiated GitHub Release update check and for opening GitHub links in the browser; it never uploads rosters, grades or source workbooks. Red-pen score recognition is experimental; this is not an official grading system. See the Chinese sections below for details.
 
 ## 功能概览
 
@@ -19,6 +19,10 @@ GradeScan Local 是一个 Android 本地应用：导入 Excel 名单，用摄像
 - **通用 AI Harness 友好**：ZIP 自带回填说明；支持把多份 ZIP 交给具备合并/冲突处理能力的通用 AI 编码代理。本仓库不包含 Harness 消费端，也不保证任意 Harness 会自动执行。
 - **微信/文件管理器打开方式**：支持从微信“用其他应用打开 / 更多打开方式”等入口接收 xls/xlsx 名单（需系统解析到本 App）。
 - **Material Design 3 界面**：自定义数字键盘、左右抽屉、首次启动相机授权说明页；左下搜索/历史键为 24dp 放大镜图标按钮。
+- **学生历史窗口（MD3）**：点按左侧历史记录中的学生姓名/行打开小窗口；上半部分是姓名、班级、学号，点按身份卡可进入该学生身份空间（等效人工指定）；下半部分显示当前主工作区有效成绩与历史修订，点按成绩可直接修改（0–100，留空清除），保存会追加修订而不覆盖历史。
+- **数据管理**：右侧设置新增“清除已录入数据”（清空当前任务的有效成绩、草稿、审计、扫描与结算记录，保留名单、工作区和原始 Excel 副本）和“清除已加载的表格”（移除当前任务及其名单/工作区/工作簿副本，其他任务不受影响）。两者都有不可恢复确认。
+- **关于与支持**：提供 GitHub 主页入口、捐赠与致谢页（感谢名单：`@落日啵啵`、`@Best-Lin`）以及手动“检查更新”。更新检查对比 GitHub Release（含预发布版本），不会在后台自动联网，也不会发送名单或成绩。
+- **分享到微信**：ZIP 导出结果窗口新增“分享到微信”，通过 App 私有缓存与 FileProvider 临时只读授权把 ZIP 交给微信发送给朋友；未安装微信时会给出提示。
 
 ## 界面预览
 
@@ -33,14 +37,16 @@ GradeScan Local 是一个 Android 本地应用：导入 Excel 名单，用摄像
 - 仅支持 Android 8.0+（minSdk 26），以竖屏为主；没有 iOS/桌面客户端、没有云同步、没有多设备自动合并。
 - 多份 ZIP 的合并规则写在每个导出包的 `HARNESS_README.md` 中，但 App 本身不执行多包合并；合并与回填由外部 Harness/脚本完成并需人工复核。
 - 导出 ZIP 中的 `source_workbook.*` 是完整原始工作簿字节，可能包含成绩列以外的其他工作表和数据。分享 ZIP 等于分享该工作簿。
+- “检查更新”只对比 GitHub 上的 Release 版本并打开发布页，不提供 App 内自动下载/安装；实际安装仍需用户下载 APK 并按系统提示确认。该功能依赖 GitHub API 与网络可用性。
+- 微信分享需要设备已安装微信，最终能否发送/接收由微信版本与系统分享机制决定。
 - 本项目是测试版，API、数据结构和交互仍可能变化。
 
 ## 隐私与权限
 
-- App **正常使用只需要相机权限**；没有 INTERNET、ACCESS_NETWORK_STATE、存储或文件管理权限。Android/AndroidX 可能自动附带系统内部权限，详见 [PRIVACY.md](PRIVACY.md)。
+- App 正常使用只需要相机权限；另声明 **INTERNET**，仅用于用户主动点击“检查更新”或在 App 内打开 GitHub 链接。没有 ACCESS_NETWORK_STATE、存储或文件管理权限。Android/AndroidX 可能自动附带系统内部权限，详见 [PRIVACY.md](PRIVACY.md)。
 - Excel 导入使用系统 SAF 选择器（`OpenDocument`），ZIP 导出使用 SAF 保存器（`CreateDocument`），不需要全盘存储权限。
 - 学生名单、成绩、审计记录和原始工作簿副本保存在 App 私有存储中；安卓系统云备份已关闭。
-- App 未声明网络权限（库清单中的 INTERNET/ACCESS_NETWORK_STATE 已被显式移除），未集成广告或分析 SDK。请自行按当地法律与学校政策处理学生个人信息。
+- App 不会在后台自动联网，也不会把名单、成绩、原始工作簿或训练样本上传到任何服务器；只有用户主动检查更新时才会匿名访问 GitHub API 获取公开 Release 信息。未集成广告或分析 SDK。请自行按当地法律与学校政策处理学生个人信息。
 - 详细数据流与导出包隐私说明见 [PRIVACY.md](PRIVACY.md)。
 
 ## 环境要求与构建
@@ -73,8 +79,11 @@ app/build/outputs/apk/debug/app-debug.apk
 1. 安装 debug APK 并授予相机权限（首次启动会先显示授权说明页）。
 2. 打开右侧“设置”抽屉 →“导入或切换 Excel 名单”，选择 `.xlsx`/`.xls` 名单。
 3. 把题头（姓名/班级/学号行）放进相机识别区；识别出学生后，用数字键盘录入成绩或查看红笔成绩建议。
-4. 打开“异常、结算与导出”生成 ZIP；或把 ZIP 保存在本地后交给你信任的通用 AI Harness，按包内 `HARNESS_README.md` 处理。
-5. 微信里收到 xlsx 时，可通过“用其他应用打开 / 更多打开方式”选择本 App（需要系统显示该入口）。
+4. 打开左侧抽屉：搜索学生可直接人工指定；点按历史记录中的学生行会打开学生成绩窗口。点窗口上方的身份卡可进入对应身份空间；点当前成绩或历史成绩可直接修改。
+5. 需要清空数据时，打开右侧“数据管理”，按提示确认“清除已录入数据”或“清除已加载的表格”。前者保留名单，后者移除当前表格。
+6. 打开“异常、结算与导出”生成 ZIP；结果窗口可“保存 ZIP…”或“分享到微信”。保存后也可以把 ZIP 交给你信任的通用 AI Harness，按包内 `HARNESS_README.md` 处理。
+7. 右侧“关于与支持”中可检查更新、打开 GitHub 主页、查看捐赠与致谢名单。
+8. 微信里收到 xlsx 时，可通过“用其他应用打开 / 更多打开方式”选择本 App（需要系统显示该入口）。
 
 ### Excel 名单格式
 
@@ -98,17 +107,20 @@ app/build/outputs/apk/debug/app-debug.apk
 
 字段说明和 Harness 消费顺序见 [docs/export-package.md](docs/export-package.md)。
 
+导出完成后点“分享到微信”，App 会把 ZIP 临时复制到私有缓存 `cache/share/` 并拉起微信的发送界面；该缓存只通过非导出的 FileProvider 对微信临时授予只读权限。清除已录入数据或清除表格时会同时清理分享缓存。分享到微信的 ZIP 副本以及已保存到系统文件的 ZIP 不在 App 管理范围内。
+
 ### 从微信/文件管理器打开
 
 支持 xls/xlsx 标准 MIME 的 `ACTION_VIEW` 与 `ACTION_SEND`。接收到的文件会先复制到 App 私有缓存，再在 `MainActivity` 中让用户确认导入，不会静默切换名单。实现、边界和手动验证步骤见 [docs/wechat-open-with.md](docs/wechat-open-with.md)。
 
 ## 测试与验证
 
-- **JVM 单元测试**：110 passed（Gradle `testDebugUnitTest`）。
-- **Android 仪器测试**：21 passed（在 Android 16 真机/测试环境下验证；含数据库迁移、导入、导出包、协议 v2、微信打开方式接收存储等）。
+- **JVM 单元测试**：120 passed（Gradle `testDebugUnitTest`；新增版本比较、分享缓存与源工作簿删除测试）。
+- **Android 仪器测试**：28 passed（在 Android 17 / API 37 模拟器上执行 `connectedDebugAndroidTest`；含数据库迁移、导入、导出包、协议 v2、数据清除、Release 解析、FileProvider 分享读取、微信打开方式接收存储等）。
 - **合成评估**：140 张匿名、字体渲染的红笔数字合成帧用于回归；它们**不是**真实教师笔迹，相关指标只用于开发回归。
 - 仓库内只包含合成测试夹具；真实学生名单、导出包、数据库和设备备份不在仓库中。
-- 版本号改为 `0.2.0-beta.1` 后的公开快照执行了 JVM 测试与 debug 构建；仪器测试结果来自同一代码基线的测试记录。
+- 版本号改为 `0.3.0-beta.1` 后执行了 JVM 测试、debug 构建与仪器测试；另外在模拟器上用合成名单手工验证了学生历史窗口（含历史成绩修改和进入身份空间）、清除已录入数据/清除表格、更新检查、GitHub 链接、感谢页，以及未安装微信时的分享提示。
+- 真实微信客户端上的 ZIP 发送仍需在装有微信的设备上验证；本次自动化只验证了 ZIP 准备、FileProvider 读取与拉起微信的 Intent。
 
 ## 仓库结构
 

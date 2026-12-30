@@ -57,7 +57,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="为什么只申请相机权限"
+                android:text="权限与数据说明"
                 android:textAppearance="@style/TextAppearance.GradeScan.LabelLarge"
                 android:textColor="@color/m3_on_surface" />
 
@@ -66,7 +66,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:lineSpacingMultiplier="1.2"
-                android:text="· 识别与成绩只保存在这台手机\n· App 没有网络权限，不会上传照片或名单\n· 导入/导出 Excel 使用系统文件选择器，不需要存储或文件管理权限"
+                android:text="· 识别与成绩只保存在这台手机\n· 相机仅用于扫描；INTERNET 仅在主动检查更新或打开 GitHub 链接时使用，不会上传照片、名单或成绩\n· 导入/导出 Excel 使用系统文件选择器，不需要存储或文件管理权限"
                 android:textColor="@color/m3_on_surface_variant"
                 android:textSize="13sp" />
         </LinearLayout>

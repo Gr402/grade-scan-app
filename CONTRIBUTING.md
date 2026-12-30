@@ -30,7 +30,7 @@ Windows 使用 `gradlew.bat`。首次构建需要联网下载依赖。Android St
 
 - 修复 Bug 时尽量补一个可复现的单元/仪器测试；测试数据必须匿名或合成。
 - 修改导出包/导入格式时同步更新 `docs/export-package.md`、`docs/excel-import-format.md`，并保持向后兼容说明。
-- 不要悄悄改变隐私范围：当前 App 不申请网络权限；如要引入联网、云同步、遥测或新数据收集，必须先单独讨论并更新 `PRIVACY.md`。
+- 不要悄悄改变隐私范围：核心扫描/识别/成绩/导出保持离线；当前 INTERNET 只用于用户主动发起的 GitHub Release 更新检查和打开 GitHub 链接。不要加入后台自动联网、云同步、遥测或上传学生数据；涉及网络行为变化时必须单独讨论并更新 `PRIVACY.md`。
 - 不要删除或绕过现有的安全边界（如 `IncomingRosterStore` 的私有缓存路径校验、导出只写 `RECORDED` 的规则）。
 - 国际化/文案改动请保持中文原意，避免只有内部含义的术语直接暴露给用户。
 

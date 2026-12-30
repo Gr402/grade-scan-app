@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MD3 alert dialog: headline, supportive body, text actions (rendered by M3AlertDialog). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_m3_dialog"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/dialogTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:textAppearance="@style/TextAppearance.GradeScan.HeadlineSmall" />
+
+    <com.gradescan.local.ui.MaxHeightScrollView
+        android:id="@+id/dialogMessageScroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <TextView
+            android:id="@+id/dialogMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingMultiplier="1.18"
+            android:textAppearance="@style/TextAppearance.GradeScan.BodyMedium"
+            android:textColor="@color/m3_on_surface_variant"
+            android:textSize="14sp" />
+    </com.gradescan.local.ui.MaxHeightScrollView>
+
+    <LinearLayout
+        android:id="@+id/dialogActions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:gravity="end"
+        android:orientation="horizontal" />
+</LinearLayout>

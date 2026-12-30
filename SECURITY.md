@@ -4,7 +4,7 @@ GradeScan Local 处理学生名单、成绩和原始工作簿，属于敏感数�
 
 ## Supported versions
 
-当前为早期测试版（`0.2.0-beta.1`），只对最新快照提供安全修复；不承诺长期支持或正式 SLA。
+当前为早期测试版（`0.3.0-beta.1`），只对最新快照提供安全修复；不承诺长期支持或正式 SLA。
 
 ## Reporting a vulnerability
 

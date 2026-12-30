@@ -52,6 +52,13 @@ object SourceWorkbookStore {
         }.getOrNull()
     }
 
+    /**
+     * Deletes the app-private source copy for [workbookId]. Only called after the DB no longer
+     * references the workbook, so a shared copy is never removed while another task needs it.
+     */
+    fun delete(filesDir: File, workbookId: String, format: String): Boolean =
+        runCatching { fileFor(filesDir, workbookId, format).delete() }.getOrDefault(false)
+
     private fun sha256Hex(bytes: ByteArray): String =
         MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 }
